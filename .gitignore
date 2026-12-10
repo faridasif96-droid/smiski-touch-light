@@ -1,0 +1,13 @@
+# raw source media and working files (large, not part of the site)
+/3d view/
+/Video/
+/images/
+/source-images/
+# tool and editor state
+/.claude/
+/.impeccable/
+.playwright-mcp/
+.taste-skill/
+__pycache__/
+Thumbs.db
+desktop.ini

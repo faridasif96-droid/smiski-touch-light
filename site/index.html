@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMISKI Touch Light · Little light. Big mood.</title>
+  <meta name="description" content="The SMISKI Touch Light: a tap-controlled night light with three brightness levels and a tiny cat on top. Spin it, light it, and find its corner." />
+  <meta name="theme-color" content="#d8ff68" />
+  <!-- the page has its own day and night looks (night comes on with the lamp): no browser auto-darkening -->
+  <meta name="color-scheme" content="only light" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SMISKI Touch Light · Little light. Big mood." />
+  <meta property="og:description" content="A tap-controlled night light with three brightness levels. Spin it, light it, and find its corner." />
+  <!-- swap to the full https:// address once the site has its domain -->
+  <meta property="og:image" content="share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The SMISKI Touch Light on a dark green background" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" href="favicon.png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" class="hero">
+    <nav class="nav">
+      <a href="#top" class="brand" aria-label="SMISKI light home">
+        <span class="brand-name font-display">SMISKI</span>
+        <span class="brand-sub">Touch light</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#glow">The glow</a>
+        <a class="nav-link" href="#charge">How to charge</a>
+        <a class="nav-link nav-link-lg" href="#lifestyle">In your space</a>
+      </div>
+      <a href="#glow" class="nav-arrow" aria-label="Explore the light">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <path d="M12 4v15m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </a>
+    </nav>
+
+    <div class="hero-card" id="content" tabindex="-1">
+      <div class="hero-media hero-viewer" data-photo-spin data-frames="18" data-pattern="images/spin/spin-{n}.webp">
+        <span id="spin-help" hidden>Press Enter or Space to change the glow, Escape anywhere on the page to switch it off. Left and right arrow keys turn the lamp around.</span>
+        <div class="spin-stage" data-spin-stage tabindex="0" role="button"
+             aria-label="SMISKI Touch Light photo, glow off" aria-describedby="spin-help">
+          <img class="spin-frame" data-spin-frame src="images/spin/spin-01.webp" alt="" width="900" height="1200" draggable="false" />
+          <!-- light inside his body: masked by the photo's own cut-out, it blooms from where he was touched -->
+          <div class="spin-light" data-spin-light aria-hidden="true"></div>
+          <div class="spin-glow" aria-hidden="true"></div>
+        </div>
+        <!-- the hint speaks to whoever is here: drag for a pointer, the keys once the photo has keyboard focus -->
+        <p class="viewer-hint" aria-hidden="true"><svg viewBox="0 0 24 12" fill="none"><path d="M5 2 1 6l4 4M19 2l4 4-4 4M1 6h22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="hint-drag">Drag to spin</span><span class="hint-keys">← → spin · Enter glow · Esc off</span></p>
+        <!-- the glow pill steps forward (off, low, mid, high) and says what comes next;
+             while the lamp is lit, Off sits beside it as the direct way back to daylight -->
+        <div class="hero-controls">
+          <button type="button" class="pill hero-status" data-glow-toggle>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-glow-label>Tap to glow</span>
+          </button>
+          <button type="button" class="pill hero-off" data-glow-off hidden>
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M8 2v5.5M4.6 4.2a5 5 0 1 0 6.8 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+            Off
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <!-- one voice: the headline, then one line that names the lamp and says what switching it on does.
+             The note is said up front, so nobody goes looking to buy one or takes this for the official site -->
+        <p class="hero-note">Fan page · No longer sold</p>
+
+        <div class="hero-headline">
+          <h1 class="font-display">
+            Little<br />
+            light.<br />
+            <span class="lime">Big mood.</span>
+          </h1>
+        </div>
+
+        <div class="hero-foot">
+          <div class="hero-foot-row">
+            <p class="hero-blurb">
+              The SMISKI Touch Light, tiny cat and all. Switch him on and the page goes dark around his glow.
+            </p>
+            <a href="#glow" class="hero-cta">
+              See the glow
+              <span class="hero-cta-arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GLOW ============ -->
+  <section id="glow" class="glow">
+    <div class="container">
+      <div class="glow-head">
+        <div>
+          <h2 class="font-display section-title glow-title">Pick your<br />kind of glow.</h2>
+        </div>
+        <div class="glow-intro">
+          <p>On the real lamp, a tap on SMISKI’s body steps through three brightness levels. Try them here and find your mood.</p>
+        </div>
+      </div>
+
+      <div class="glow-panel">
+        <div class="glow-stage">
+          <div class="glow-halo" data-glow></div>
+          <div class="glow-ring"></div>
+          <div class="glow-orb is-off">
+            <img class="glow-img is-active" src="images/glow-low.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="" aria-hidden="true" data-index="0" />
+            <img class="glow-img" src="images/glow-medium.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="" aria-hidden="true" data-index="1" />
+            <img class="glow-img" src="images/glow-high.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="" aria-hidden="true" data-index="2" />
+          </div>
+        </div>
+
+        <div class="glow-controls">
+          <div class="glow-readout" aria-live="polite">
+            <p class="glow-readout-label">Brightness · <span data-level>00</span> / 03</p>
+            <p class="font-display glow-readout-name" data-name>Off</p>
+            <p class="glow-readout-desc" data-desc>Resting in the dark until you tap.</p>
+          </div>
+          <div class="mode-list">
+            <button type="button" class="mode-button" data-mode="0" aria-pressed="false">
+              <span class="mode-label"><span class="font-display mode-name">Off</span></span>
+              <span class="mode-meter"><i></i><i></i><i></i></span>
+            </button>
+            <button type="button" class="mode-button" data-mode="1" aria-pressed="false">
+              <span class="mode-label"><span class="font-display mode-name">Low</span></span>
+              <span class="mode-meter"><i class="lit"></i><i></i><i></i></span>
+            </button>
+            <button type="button" class="mode-button" data-mode="2" aria-pressed="false">
+              <span class="mode-label"><span class="font-display mode-name">Mid</span></span>
+              <span class="mode-meter"><i class="lit"></i><i class="lit"></i><i></i></span>
+            </button>
+            <button type="button" class="mode-button" data-mode="3" aria-pressed="false">
+              <span class="mode-label"><span class="font-display mode-name">High</span></span>
+              <span class="mode-meter"><i class="lit"></i><i class="lit"></i><i class="lit"></i></span>
+            </button>
+          </div>
+          <p class="glow-hint">Go on, give one a tap</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHARGE ============ -->
+  <section id="charge" class="charge">
+    <div class="container">
+      <div>
+        <h2 class="font-display section-title">Charge. Glow. Repeat.</h2>
+      </div>
+
+      <figure class="charge-figure zoom">
+        <img src="images/charge-port.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="A hand guiding a Micro USB plug into the charging port on the base of the SMISKI Touch Light" />
+        <div class="charge-shade"></div>
+        <span class="usb-badge" aria-hidden="true">USB</span>
+        <figcaption class="charge-caption">Micro USB included</figcaption>
+      </figure>
+
+      <div class="charge-grid">
+        <div class="guide-card">
+          <p class="guide-text">
+            Flip the light over, connect the included Micro USB cable, and let your little companion recharge. Simple as that.
+          </p>
+          <ol class="charge-guide">
+            <li class="charge-step">
+              <span class="charge-step-number">01</span>
+              <p>Find the port<br />under the base</p>
+            </li>
+            <li class="charge-step">
+              <span class="charge-step-number">02</span>
+              <p>Connect the included<br />Micro USB cable</p>
+            </li>
+            <li class="charge-step">
+              <span class="charge-step-number">03</span>
+              <p>Let SMISKI rest<br />until recharged</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="stat-stack">
+          <article class="stat-card stat-lime">
+            <svg aria-hidden="true" viewBox="0 0 64 64" fill="none">
+              <rect class="battery-fill" x="13" y="21" width="34" height="23" rx="2" fill="currentColor" />
+              <rect x="10" y="18" width="40" height="29" rx="5" stroke="currentColor" stroke-width="2" />
+              <path d="M50 27h4v11h-4M32 24l-7 10h7l-4 8 11-13h-7l4-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <span class="font-display stat-value"><span class="count" style="--to: 4"><span>4</span></span> hrs</span>
+              <p class="stat-label">to a full charge</p>
+            </div>
+          </article>
+          <article class="stat-card stat-dark">
+            <svg aria-hidden="true" viewBox="0 0 64 64" fill="none">
+              <path d="M17 16v14c0 11 7 18 17 18s17-7 17-17v-6" stroke="currentColor" stroke-width="2" />
+              <path d="M11 10h12v8H11zM13 6v4m8-4v4M45 17h12v8H45z" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <div>
+              <span class="font-display stat-value"><span class="count" style="--to: 32"><span>32</span></span> hrs</span>
+              <p class="stat-label lime">of glow on low</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIFESTYLE ============ -->
+  <section id="lifestyle" class="lifestyle">
+    <div class="container">
+      <div class="life-head">
+        <div>
+          <h2 class="font-display life-title">Find its corner.</h2>
+        </div>
+        <div class="life-intro">
+          <p>From the nightstand to the bookshelf, SMISKI brings a quiet glow wherever the room needs a little company.</p>
+        </div>
+      </div>
+
+      <div class="life-grid">
+        <figure class="life-main zoom">
+          <img src="images/nightstand.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="SMISKI Touch Light glowing green on a dark nightstand beside a table lamp" />
+          <span class="pill pill-glass life-tag">Nightstand</span>
+        </figure>
+
+        <div class="life-side">
+          <!-- only the tag links out, so a stray tap on the photo while scrolling stays on the page -->
+          <figure class="life-vol2 zoom">
+            <img src="images/smiski-touch-light-vol2.webp" width="1000" height="625" loading="lazy" decoding="async" alt="SMISKI Touch Light Vol. 2 glowing beside a clock" />
+            <a class="pill pill-glass life-tag life-link" href="https://smiski.com/e/products/touch-light-vol2/" target="_blank" rel="noopener"
+               aria-label="Vol. 2 on smiski.com, opens in a new tab">Vol. 2 on smiski.com <span aria-hidden="true">↗</span></a>
+          </figure>
+          <div class="life-quote">
+            <p class="font-display">A little weird.<br />A lot wonderful.</p>
+            <p class="life-quote-note">Daydreaming SMISKI and his tiny cat, keeping each other company after dark.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- the send-off: the page ends on the lamp, with one last switch (wired at the end of the page) -->
+      <div class="send-off">
+        <div class="send-off-lamp" aria-hidden="true">
+          <img src="images/spin/spin-01.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+          <div class="send-off-glow"></div>
+        </div>
+        <div class="send-off-copy">
+          <h2 class="font-display send-off-title">One last tap.</h2>
+          <p class="send-off-text" data-send-off-text aria-live="polite">SMISKI isn’t sold anymore. Leave the light on for him a little longer, or say goodnight.</p>
+          <button type="button" class="send-off-switch" data-send-off>Leave the light on</button>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <p class="footer-note">A fan-made love letter to a very cool lamp. Not affiliated with SMISKI or Dreams Inc.</p>
+        <a href="#top" class="life-back">Back to the light <span class="life-back-arrow" aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<!-- 360° photo spin of the lamp (frames in images/spin, built by tools/make_spin.py) -->
+<script type="module" src="js/photo-spin.js"></script>
+<script type="module" src="js/lamp-bloom.js"></script>
+<script type="module" src="js/lamplight.js"></script>
+<script>
+  // index = brightness level: 0 off, 1 low, 2 mid, 3 high (the same numbers the hero lamp uses)
+  const modes = [
+    { name: 'Off',  level: '00', description: 'Resting in the dark until you tap.' },
+    { name: 'Low',  level: '01', description: 'A soft glow for winding down.' },
+    { name: 'Mid',  level: '02', description: 'Cozy light for late-night reading.' },
+    { name: 'High', level: '03', description: 'A bright little room companion.' },
+  ];
+
+  const buttons = document.querySelectorAll('[data-mode]');
+  const images = document.querySelectorAll('.glow-img');
+  const orb = document.querySelector('.glow-orb');
+
+  // the readout fades up when the level changes, so it doesn't teleport
+  const readoutReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let currentMode = null;
+  function swapIn(el, duration = 180) {
+    el.animate(
+      readoutReduce.matches
+        ? [{ opacity: 0 }, { opacity: 1 }]
+        : [{ opacity: 0, transform: 'translateY(0.35rem)' }, { opacity: 1, transform: 'none' }],
+      { duration, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+    );
+  }
+
+  function setMode(index) {
+    const mode = modes[index];
+    document.querySelectorAll('[data-glow]').forEach(el => { el.dataset.halo = index; });
+    document.querySelectorAll('[data-level]').forEach(el => { el.textContent = mode.level; });
+    document.querySelector('[data-name]').textContent = mode.name;
+    document.querySelector('[data-desc]').textContent = mode.description;
+
+    // there is no "off" photo: off shows the low photo, dimmed
+    orb.classList.toggle('is-off', index === 0);
+    images.forEach((img, i) => {
+      const active = i === Math.max(index, 1) - 1;
+      img.classList.toggle('is-active', active);
+      img.alt = !active ? '' : index === 0 ? 'SMISKI Touch Light switched off' : `SMISKI Touch Light at ${modes[index].name.toLowerCase()} brightness`;
+      img.setAttribute('aria-hidden', String(!active));
+    });
+    buttons.forEach((btn, i) => {
+      const active = i === index;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    if (currentMode !== null && currentMode !== index) {
+      [document.querySelector('[data-name]'), document.querySelector('[data-desc]')]
+        .forEach(swapIn);
+    }
+    currentMode = index;
+  }
+
+  // Picking a level here also lights the hero lamp (and the night theme with it);
+  // tapping the hero lamp moves the selection here. See photo-spin.js.
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    const index = Number(btn.dataset.mode);
+    setMode(index);
+    const r = btn.getBoundingClientRect();
+    window.dispatchEvent(new CustomEvent('lamp-level', {
+      detail: { level: index, source: 'modes', origin: { x: r.left + r.width / 2, y: r.top + r.height / 2 } },
+    }));
+  }));
+  window.addEventListener('lamp-level', (e) => {
+    if (e.detail.source !== 'modes') setMode(e.detail.level);   // from the hero lamp or the send-off switch
+  });
+  setMode(0);   // starts off, like the hero lamp
+
+  // The send-off at the end of the page: one last switch for the same lamp. Lit, it says
+  // goodnight; off, it leaves the light on (low). The hero and the picker follow it.
+  // Saying goodnight puts the lamp out and keeps the room dark for a beat before morning
+  // (photo-spin.js holds the night); the card answers with a goodnight of its own.
+  const sendOff = document.querySelector('[data-send-off]');
+  const sendOffText = document.querySelector('[data-send-off-text]');
+  const SEND_OFF_TEXT = sendOffText.textContent;
+  let lampLevel = 0;
+  const labelSendOff = () => { sendOff.textContent = lampLevel > 0 ? 'Lights out, goodnight' : 'Leave the light on'; };
+  window.addEventListener('lamp-level', (e) => {
+    lampLevel = e.detail.level;
+    labelSendOff();
+    if (lampLevel > 0 && sendOffText.textContent !== SEND_OFF_TEXT) {   // lit again: back to the invitation
+      sendOffText.textContent = SEND_OFF_TEXT;
+      swapIn(sendOffText);
+    }
+  });
+  sendOff.addEventListener('click', () => {
+    const r = sendOff.getBoundingClientRect();
+    const goodnight = lampLevel > 0;
+    window.dispatchEvent(new CustomEvent('lamp-level', {
+      detail: { level: goodnight ? 0 : 1, source: 'send-off', hold: goodnight, origin: { x: r.left + r.width / 2, y: r.top + r.height / 2 } },
+    }));
+    if (goodnight) {
+      sendOffText.textContent = 'Goodnight, SMISKI. Sleep well.';
+      swapIn(sendOffText, 420);   // the last line of the page gets a slower, softer arrival
+    }
+  });
+
+  // the charge figures count up once, when the whole number is on screen: on time, not on scroll,
+  // so a scroll that stops part-way never leaves a wrong figure ("3 hrs") showing
+  if ('IntersectionObserver' in window) {
+    const counter = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-counting');
+        counter.unobserve(entry.target);
+      });
+    }, { threshold: 1 });
+    document.querySelectorAll('.count').forEach(el => counter.observe(el));
+  }
+</script>
+</body>
+</html>
