@@ -1,5 +1,9 @@
 /* ---------- Tokens ---------- */
 :root {
+  /* the cursor: the SMISKI keychain hanging from the pointer by his chain (the tip is the top of the chain);
+     over anything clickable he lights up lime. System cursors are the fallback */
+  --cursor: auto;
+  --cursor-lit: pointer;
   --label-size: 0.8125rem;   /* 13px: the floor for any label someone reads to act (pills, nav, buttons) */
   --lime: #d8ff68;
   --ink: #17251c;
@@ -14,6 +18,22 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);   /* strong ease-in-out for on-screen movement */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);   /* long spill: light spreading, night falling */
 }
+
+/* ---------- Cursor ---------- */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :root {
+    --cursor: url("images/cursor/cursor.png") 35 2, auto;
+    --cursor-lit: url("images/cursor/cursor-lit.png") 35 2, pointer;
+  }
+  @supports (cursor: image-set(url("images/cursor/cursor.png") 1x) 35 2, auto) {
+    :root {
+      --cursor: image-set(url("images/cursor/cursor.png") 1x, url("images/cursor/cursor@2x.png") 2x) 35 2, auto;
+      --cursor-lit: image-set(url("images/cursor/cursor-lit.png") 1x, url("images/cursor/cursor-lit@2x.png") 2x) 35 2, pointer;
+    }
+  }
+}
+html { cursor: var(--cursor); }
+a[href], button, label[for], summary { cursor: var(--cursor-lit); }
 
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
@@ -352,7 +372,7 @@ main { overflow: clip; background: var(--cream); color: var(--ink); }   /* clip,
 .hero-viewer:has(.spin-stage:focus-visible) .hint-keys { display: inline; }
 .hero-viewer:has(.spin-stage:focus-visible) .viewer-hint { display: flex; }
 .hero-status {
-  cursor: pointer;
+  cursor: var(--cursor-lit);
   border: 0;
   font-family: inherit;
   transition: background-color 250ms ease, transform 160ms var(--ease-out);
@@ -371,7 +391,7 @@ main { overflow: clip; background: var(--cream); color: var(--ink); }   /* clip,
   font-family: inherit;
   font-size: var(--label-size);
   letter-spacing: 0.1em;
-  cursor: pointer;
+  cursor: var(--cursor-lit);
   transform-origin: left center;   /* it grows out of the side facing the pill */
   transition:
     background-color 200ms ease,
@@ -592,7 +612,7 @@ main { overflow: clip; background: var(--cream); color: var(--ink); }   /* clip,
   text-align: left;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
-  cursor: pointer;
+  cursor: var(--cursor-lit);
   transition:
     color 200ms var(--ease-out),
     background-color 200ms var(--ease-out),
@@ -896,7 +916,7 @@ html.is-night:has([data-photo-spin].is-glowing) .send-off-glow { opacity: 0.85; 
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  cursor: pointer;
+  cursor: var(--cursor-lit);
   transition: background-color 200ms ease, transform 160ms var(--ease-out);
 }
 .send-off-switch:hover { background: #e6ff9a; }
