@@ -170,6 +170,7 @@ function init(root) {
   stage.addEventListener('pointerdown', (e) => {
     touched = true;
     stopAuto();
+    setTurning(false);
     const caught = coast !== null                                   // grabbing a coasting lamp stops it
       || e.timeStamp - lastScroll < SCROLL_SETTLE_MS;               // so does catching a coasting page
     stopCoast();
@@ -211,6 +212,7 @@ function init(root) {
       touched = true;
       stopAuto();
       stopCoast();
+      setTurning(false);
       show(index + (e.key === 'ArrowRight' ? 1 : -1));
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -218,6 +220,32 @@ function init(root) {
       nextLevel();
     }
   });
+
+  // ---------- turn button: keeps him slowly turning until pressed again or grabbed ----------
+  // Pauses while the hero is off screen.
+  const turnButton = root.querySelector('[data-spin-turn]');
+  const TURN_MS = 260;
+  let turning = null;
+  let inView = true;
+  const isOn = () => turnButton.getAttribute('aria-pressed') === 'true';
+  const runTurn = () => {
+    if (turning === null && isOn() && inView) turning = setInterval(() => show(index + 1), TURN_MS);
+  };
+  const haltTurn = () => { clearInterval(turning); turning = null; };
+  function setTurning(on) {
+    turnButton.setAttribute('aria-pressed', String(on));
+    if (on) runTurn(); else haltTurn();
+  }
+  turnButton.addEventListener('click', () => {
+    touched = true;
+    stopAuto();
+    stopCoast();
+    setTurning(!isOn());
+  });
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    if (inView) runTurn(); else haltTurn();
+  }).observe(root);
 
   // Escape is "lights off" from anywhere on the page while the lamp is lit, not only on the
   // photo: keyboard users mostly press the glow pill, the picker or the send-off switch.
