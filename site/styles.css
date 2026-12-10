@@ -25,11 +25,14 @@
     --cursor: url("images/cursor/cursor.png?v=3") 8 2, auto;
     --cursor-lit: url("images/cursor/cursor-lit.png?v=3") 9 2, pointer;
   }
+  /* in the dark SMISKI glows warm cream, kept apart from the lime he turns over clickable things */
+  html.is-night { --cursor: url("images/cursor/cursor-night.png?v=1") 17 2, auto; }
   @supports (cursor: image-set(url("images/cursor/cursor.png?v=3") 1x) 8 2, auto) {
     :root {
       --cursor: image-set(url("images/cursor/cursor.png?v=3") 1x, url("images/cursor/cursor@2x.png?v=3") 2x) 8 2, auto;
       --cursor-lit: image-set(url("images/cursor/cursor-lit.png?v=3") 1x, url("images/cursor/cursor-lit@2x.png?v=3") 2x) 9 2, pointer;
     }
+    html.is-night { --cursor: image-set(url("images/cursor/cursor-night.png?v=1") 1x, url("images/cursor/cursor-night@2x.png?v=1") 2x) 17 2, auto; }
   }
 }
 html { cursor: var(--cursor); }
