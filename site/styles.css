@@ -1179,8 +1179,8 @@ html.is-night .charge-figure { background: #131f17; }
    the lamp itself keeps a little of its own lime */
 html.is-night .charge-shade {
   background:
-    radial-gradient(circle at 34% 40%, rgb(216 255 104 / 0.12), transparent 38%),
-    linear-gradient(to top, rgb(4 9 6 / 0.78), rgb(4 9 6 / 0.58) 55%, rgb(4 9 6 / 0.52));
+    radial-gradient(circle at 42% 48%, rgb(216 255 104 / 0.14), transparent 42%),   /* on the lamp's body */
+    linear-gradient(to top, rgb(4 9 6 / 0.45), rgb(4 9 6 / 0.3) 55%, rgb(4 9 6 / 0.25));   /* dimmed with the room, still easy to read */
 }
 html.is-night .guide-card,
 html.is-night .charge-guide {
