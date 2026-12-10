@@ -1,7 +1,7 @@
 /* ---------- Tokens ---------- */
 :root {
-  /* the cursor: the SMISKI keychain hanging from the pointer by his chain (the tip is the top of the chain);
-     over anything clickable he lights up lime. System cursors are the fallback */
+  /* the cursor: a clear arrow tip with the SMISKI keychain hanging from it by his chain;
+     over anything clickable the arrow and SMISKI light up lime. System cursors are the fallback */
   --cursor: auto;
   --cursor-lit: pointer;
   --label-size: 0.8125rem;   /* 13px: the floor for any label someone reads to act (pills, nav, buttons) */
@@ -22,13 +22,13 @@
 /* ---------- Cursor ---------- */
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
   :root {
-    --cursor: url("images/cursor/cursor.png?v=2") 33 2, auto;
-    --cursor-lit: url("images/cursor/cursor-lit.png?v=2") 33 2, pointer;
+    --cursor: url("images/cursor/cursor.png?v=3") 8 2, auto;
+    --cursor-lit: url("images/cursor/cursor-lit.png?v=3") 9 2, pointer;
   }
-  @supports (cursor: image-set(url("images/cursor/cursor.png?v=2") 1x) 33 2, auto) {
+  @supports (cursor: image-set(url("images/cursor/cursor.png?v=3") 1x) 8 2, auto) {
     :root {
-      --cursor: image-set(url("images/cursor/cursor.png?v=2") 1x, url("images/cursor/cursor@2x.png?v=2") 2x) 33 2, auto;
-      --cursor-lit: image-set(url("images/cursor/cursor-lit.png?v=2") 1x, url("images/cursor/cursor-lit@2x.png?v=2") 2x) 33 2, pointer;
+      --cursor: image-set(url("images/cursor/cursor.png?v=3") 1x, url("images/cursor/cursor@2x.png?v=3") 2x) 8 2, auto;
+      --cursor-lit: image-set(url("images/cursor/cursor-lit.png?v=3") 1x, url("images/cursor/cursor-lit@2x.png?v=3") 2x) 9 2, pointer;
     }
   }
 }
