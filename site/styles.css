@@ -26,17 +26,17 @@
     --cursor-lit: url("images/cursor/cursor-lit.png?v=3") 9 2, pointer;
   }
   /* in the dark SMISKI glows warm cream, kept apart from the lime he turns over clickable things */
-  html.is-night { --cursor: url("images/cursor/cursor-night.png?v=1") 17 2, auto; }
+  html.is-night { --cursor: url("images/cursor/cursor-night.png?v=2") 15 2, auto; }
   @supports (cursor: image-set(url("images/cursor/cursor.png?v=3") 1x) 8 2, auto) {
     :root {
       --cursor: image-set(url("images/cursor/cursor.png?v=3") 1x, url("images/cursor/cursor@2x.png?v=3") 2x) 8 2, auto;
       --cursor-lit: image-set(url("images/cursor/cursor-lit.png?v=3") 1x, url("images/cursor/cursor-lit@2x.png?v=3") 2x) 9 2, pointer;
     }
-    html.is-night { --cursor: image-set(url("images/cursor/cursor-night.png?v=1") 1x, url("images/cursor/cursor-night@2x.png?v=1") 2x) 17 2, auto; }
+    html.is-night { --cursor: image-set(url("images/cursor/cursor-night.png?v=2") 1x, url("images/cursor/cursor-night@2x.png?v=2") 2x) 15 2, auto; }
   }
 }
 html { cursor: var(--cursor); }
-a[href], button, label[for], summary { cursor: var(--cursor-lit); }
+a[href], button { cursor: var(--cursor-lit); }
 
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
@@ -1182,8 +1182,8 @@ html.is-night .charge-figure { background: #131f17; }
    the lamp itself keeps a little of its own lime */
 html.is-night .charge-shade {
   background:
-    radial-gradient(circle at 42% 48%, rgb(216 255 104 / 0.14), transparent 42%),   /* on the lamp's body */
-    linear-gradient(to top, rgb(4 9 6 / 0.45), rgb(4 9 6 / 0.3) 55%, rgb(4 9 6 / 0.25));   /* dimmed with the room, still easy to read */
+    radial-gradient(circle at 42% 48%, rgb(216 255 104 / 0.14), transparent 42%),
+    linear-gradient(to top, rgb(4 9 6 / 0.45), rgb(4 9 6 / 0.3) 55%, rgb(4 9 6 / 0.25));
 }
 html.is-night .guide-card,
 html.is-night .charge-guide {
