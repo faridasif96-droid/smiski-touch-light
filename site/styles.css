@@ -1024,6 +1024,23 @@ html.is-night .send-off { box-shadow: inset 0 0 0 1px rgba(216, 255, 104, 0.16);
    The headline makes the first screen, and the whole brightness panel (preview, readout and
    the four buttons) fits one screen, so each tap's result stays in view. */
 @media (max-width: 639px) {
+  /* back to the light: a full-width pill a thumb can't miss, instead of a small text link */
+  .life-back {
+    align-self: stretch;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 150ms ease, background-color 150ms ease, transform 160ms var(--ease-out);
+  }
+  .life-back::after { display: none; }   /* the pill is the tap area */
+  .life-back:active { transform: scale(0.97); background: rgba(23, 37, 28, 0.06); }
+  html.is-night .life-back:active { background: rgba(243, 240, 231, 0.08); }
   .hero-media { min-height: max(52svh, 21rem); }
   .hero-media .spin-frame,
   .spin-light { padding: 2.25rem 0 3rem; }   /* he fills the photo: the head may rise between the turn button and the hint */
