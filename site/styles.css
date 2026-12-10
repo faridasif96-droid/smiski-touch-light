@@ -900,7 +900,12 @@ html.is-night .life-back:hover { color: var(--lime); }
   justify-self: center;
   width: min(100%, 15rem);
   aspect-ratio: 3 / 4;
+  cursor: var(--cursor-lit);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms var(--ease-out);
 }
+.send-off-lamp:active { transform: scale(0.97); }   /* he gives a little under the tap, like the hero lamp */
 .send-off-lamp img {
   width: 100%; height: 100%;
   object-fit: cover;
@@ -1019,7 +1024,9 @@ html.is-night .send-off { box-shadow: inset 0 0 0 1px rgba(216, 255, 104, 0.16);
    The headline makes the first screen, and the whole brightness panel (preview, readout and
    the four buttons) fits one screen, so each tap's result stays in view. */
 @media (max-width: 639px) {
-  .hero-media { min-height: max(42svh, 18rem); }
+  .hero-media { min-height: max(52svh, 21rem); }
+  .hero-media .spin-frame,
+  .spin-light { padding: 2.25rem 0 3rem; }   /* he fills the photo: the head may rise between the turn button and the hint */
   .hero-headline { padding: 1rem 0 2.25rem; }
   .glow-stage { min-height: 0; aspect-ratio: auto; height: 17.5rem; padding: 0.75rem; }
   .glow-orb { width: auto; height: 86%; }

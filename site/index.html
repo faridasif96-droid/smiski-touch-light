@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -256,7 +256,8 @@
 
       <!-- the send-off: the page ends on the lamp, with one last switch (wired at the end of the page) -->
       <div class="send-off">
-        <div class="send-off-lamp" aria-hidden="true">
+        <!-- a tap on him works the switch too (pointer only: the button is the keyboard way) -->
+        <div class="send-off-lamp" data-send-off-lamp aria-hidden="true">
           <img src="images/spin/spin-01.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
           <div class="send-off-glow"></div>
         </div>
@@ -363,17 +364,21 @@
       swapIn(sendOffText);
     }
   });
-  sendOff.addEventListener('click', () => {
-    const r = sendOff.getBoundingClientRect();
+  const flipSendOff = (origin) => {
     const goodnight = lampLevel > 0;
     window.dispatchEvent(new CustomEvent('lamp-level', {
-      detail: { level: goodnight ? 0 : 1, source: 'send-off', hold: goodnight, origin: { x: r.left + r.width / 2, y: r.top + r.height / 2 } },
+      detail: { level: goodnight ? 0 : 1, source: 'send-off', hold: goodnight, origin },
     }));
     if (goodnight) {
       sendOffText.textContent = 'Goodnight, SMISKI. Sleep well.';
       swapIn(sendOffText, 420);   // the last line of the page gets a slower, softer arrival
     }
+  };
+  sendOff.addEventListener('click', () => {
+    const r = sendOff.getBoundingClientRect();
+    flipSendOff({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
   });
+  document.querySelector('[data-send-off-lamp]').addEventListener('click', (e) => flipSendOff({ x: e.clientX, y: e.clientY }));
 
   // the charge figures count up once, when the whole number is on screen: on time, not on scroll,
   // so a scroll that stops part-way never leaves a wrong figure ("3 hrs") showing
