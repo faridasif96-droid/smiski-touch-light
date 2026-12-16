@@ -473,6 +473,22 @@
 .cs-idea-num { font-size: 2.25rem; line-height: 1; color: var(--lime); }
 .cs-idea-title { margin-top: 0.75rem; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
 .cs-idea-copy { display: grid; gap: 0.6rem; align-content: center; }
+/* storyboards: three frames, each with a short caption */
+.cs-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin-bottom: 1rem; counter-reset: frame; }
+.cs-board li { display: grid; gap: 0.5rem; counter-increment: frame; }
+.cs-board li > span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; color: rgba(243, 240, 231, 0.75); }
+.cs-board li > span::before { content: counter(frame) " · "; color: var(--lime); }
+.cs-board-frame { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 12px; background: var(--sage); }
+.cs-board-frame > img:first-child { position: absolute; inset: 6% 0 0; width: 100%; height: 94%; object-fit: contain; }
+.cs-board-photo > img:first-child { inset: 0; height: 100%; object-fit: cover; }
+.cs-board-frame .cs-lamp { position: absolute; left: 50%; top: 6%; height: 94%; width: auto; translate: -50% 0; }
+.cs-board-frame:has(.cs-lamp) { background: #060d08; }
+.cs-board-cursor { position: absolute; left: var(--x); top: var(--y); width: auto; height: 22%; }
+/* a battery that's nearly full, drawn in the frame's corner */
+.cs-board-battery { position: absolute; right: 8%; bottom: 7%; width: 34%; aspect-ratio: 2.2 / 1; border: 2px solid var(--lime); border-radius: 4px; padding: 2px; }
+.cs-board-battery::after { content: ""; position: absolute; right: -5px; top: 30%; height: 40%; width: 3px; border-radius: 0 2px 2px 0; background: var(--lime); }
+.cs-board-battery span { display: block; height: 100%; width: 80%; border-radius: 1px; background: var(--lime); }
+
 /* the shelf: a lit room by default; with the room light off it goes dark and the figures glow */
 .cs-shelf {
   display: grid;
