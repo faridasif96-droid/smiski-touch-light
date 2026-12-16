@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=12" />
-  <link rel="stylesheet" href="case-study.css?v=14" />
+  <link rel="stylesheet" href="case-study.css?v=15" />
 </head>
 <body class="cs">
 <a class="skip-link" href="#content">Skip to content</a>
@@ -171,27 +171,22 @@
       <h2 class="font-display cs-h2" id="process-title">Photographed, cut out, then switched on.</h2>
 
       <!-- each step shows the working file behind it, not a description of it -->
-      <div class="cs-proc">
-        <div class="cs-proc-copy">
-          <span class="cs-step-tag">Capture</span>
-          <h3 class="cs-step-title">A turntable in 18 frames</h3>
-          <p>Hand-held photos of the lamp all the way around, cut out from their backgrounds. These 18 frames are the whole spin: drag the lamp on the site and it steps through them.</p>
-        </div>
-        <figure class="cs-artefact">
-          <img src="images/case-study/spin-contact-sheet.webp" alt="Contact sheet of the 18 spin frames: the lamp seen from the front, side, back and round to the front again" width="1496" height="992" loading="lazy" decoding="async" />
-          <figcaption>The contact sheet, frames 1 to 18</figcaption>
+      <div class="cs-proc-figs">
+        <figure class="cs-fig">
+          <div class="cs-fig-media"><img src="images/case-study/spin-contact-sheet.webp" alt="Contact sheet of the 18 spin frames: the lamp seen from the front, side, back and round to the front again" width="1496" height="992" loading="lazy" decoding="async" /></div>
+          <figcaption>
+            <span class="cs-step-tag">Capture</span>
+            <h3 class="cs-step-title">A turntable in 18 frames</h3>
+            <p>Hand-held photos all the way round, cut out from their backgrounds. Drag the lamp on the site and it steps through these 18 frames.</p>
+          </figcaption>
         </figure>
-      </div>
-
-      <div class="cs-proc cs-proc-flip">
-        <div class="cs-proc-copy">
-          <span class="cs-step-tag">Line-up</span>
-          <h3 class="cs-step-title">Same height, same floor</h3>
-          <p>Hand-held shots drift in size and height from frame to frame, so a spin built from them would jump. A small Blender script scales every cut-out to the same height and stands it on the same baseline. Stacked on top of each other, six frames share one top line and one floor.</p>
-        </div>
-        <figure class="cs-artefact cs-artefact-tall">
-          <img src="images/case-study/spin-lineup.webp" alt="Six spin frames overlaid at low opacity, all touching the same dashed top line and the same dashed baseline" width="600" height="800" loading="lazy" decoding="async" />
-          <figcaption>Six frames overlaid, with the script's top line and baseline</figcaption>
+        <figure class="cs-fig">
+          <div class="cs-fig-media cs-fig-media-tall"><img src="images/case-study/spin-lineup.webp" alt="Six spin frames overlaid at low opacity, all touching the same dashed top line and the same dashed baseline" width="600" height="800" loading="lazy" decoding="async" /></div>
+          <figcaption>
+            <span class="cs-step-tag">Line-up</span>
+            <h3 class="cs-step-title">Same height, same floor</h3>
+            <p>Hand-held shots drift in size, so the spin would jump. A small Blender script scales every cut-out to one height and one baseline: six frames overlaid, one top line, one floor.</p>
+          </figcaption>
         </figure>
       </div>
 
@@ -212,29 +207,32 @@
         <div class="cs-proc-copy">
           <span class="cs-step-tag">Polish</span>
           <h3 class="cs-step-title">18 written motion plans</h3>
-          <p>Every animation was audited, and each fix was written up as a plan before it was made: the problem, the code as it stood, the target, and how to check it. Plan 012 is typical. The brightness picker repainted a 110px blurred shadow on every frame of every change; now the glow is drawn once and only fades.</p>
+          <p>Every animation was audited, and each fix was written up before it was made: the problem, the code, the target, and how to check it. In plan 012, the brightness picker stopped repainting a 110px shadow on every frame; now the glow is drawn once and only fades.</p>
           <ol class="cs-plan-strip" aria-label="The 18 motion plans: 17 done, 1 reverted">
             <li>001</li><li>002</li><li>003</li><li>004</li><li>005</li><li>006</li>
             <li>007</li><li>008</li><li>009</li><li>010</li><li>011</li><li class="is-current">012</li>
             <li>013</li><li>014</li><li class="is-reverted">015</li><li>016</li><li>017</li><li>018</li>
           </ol>
         </div>
-        <figure class="cs-artefact cs-plan">
-          <div class="cs-plan-head">
-            <p class="cs-plan-id">Plan 012</p>
-            <p class="cs-plan-status">Done</p>
-          </div>
-          <p class="cs-plan-title">Fade the picker's glow instead of animating box-shadow</p>
-          <div class="cs-diff">
-            <p class="cs-diff-label">Before: a new shadow per level, repainted every frame</p>
+        <!-- the working notes stay one click away, so the section reads as decisions first -->
+        <details class="cs-notes">
+          <summary>
+            <span class="cs-plan-head"><span class="cs-plan-id">Plan 012</span><span class="cs-plan-status">Done</span></span>
+            <span class="cs-plan-title">Fade the picker's glow instead of animating box-shadow</span>
+            <span class="cs-notes-open">See the before and after code</span>
+          </summary>
+          <div class="cs-notes-body">
+            <div class="cs-diff">
+              <p class="cs-diff-label">Before: a new shadow per level, repainted every frame</p>
 <pre><code><del>el.style.boxShadow = mode.glow;</del>
 <del>transition: box-shadow 700ms var(--ease-out);</del></code></pre>
-            <p class="cs-diff-label">After: drawn once, each level only fades it</p>
+              <p class="cs-diff-label">After: drawn once, each level only fades it</p>
 <pre><code><ins>.glow-halo::after { box-shadow: 0 0 110px 45px …; }</ins>
 <ins>.glow-halo[data-halo="2"]::after { opacity: 0.62; }</ins></code></pre>
+            </div>
+            <p class="cs-plan-source">From <code>plans/012-glow-picker-opacity-halo.md</code></p>
           </div>
-          <figcaption>From <code>plans/012-glow-picker-opacity-halo.md</code></figcaption>
-        </figure>
+        </details>
       </div>
 
       <!-- the most senior thing in the project: a change that was measured, lost, and undone -->
@@ -499,6 +497,15 @@
   document.querySelector('[data-lamp="cover"]').addEventListener('click', () => stepLamp('cover'));
   document.querySelector('[data-lamp-switch="demo"]').addEventListener('click', () => stepLamp('demo'));
   document.querySelector('[data-lamp="demo"]').addEventListener('click', () => stepLamp('demo'));
+
+  // The before/after only argues its point once the right side is lit, so it lights itself
+  // the first time it's in view (unless the reader got there first). One step, to Low.
+  const demo = document.querySelector('[data-lamp="demo"]');
+  new IntersectionObserver((entries, io) => {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    setTimeout(() => { if (demo.dataset.level === '0') stepLamp('demo'); }, 700);
+  }, { threshold: 0.6 }).observe(demo);
 
   // Concept 01: the room light. Off, the shelf goes dark and every figure glows.
   const shelf = document.querySelector('[data-shelf]');
