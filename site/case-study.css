@@ -155,9 +155,10 @@
   background: var(--cream);
   padding: 1.75rem;
 }
-.cs-card-lime { background: var(--ink); color: var(--cream); }
+/* the lead rule is the page's thesis, so it is the one set apart */
+.cs-card-lead { background: var(--ink); color: var(--cream); }
 .cs-card-num { font-size: 3rem; line-height: 1; letter-spacing: -0.04em; color: var(--olive); }
-.cs-card-lime .cs-card-num { color: var(--lime); }
+.cs-card-lead .cs-card-num { color: var(--lime); }
 .cs-card-title { margin-top: auto; padding-top: 1.25rem; font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
 .cs-card p { font-size: 0.9375rem; line-height: 1.6; opacity: 0.85; }
 
@@ -420,10 +421,9 @@
 
 /* numbers */
 .cs-numbers { background: var(--lime); padding-block: 2.5rem; }
-.cs-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; list-style: none; }
-.cs-stats li { display: grid; gap: 0.5rem; border-top: 1px solid rgba(23, 37, 28, 0.3); padding-top: 1rem; }
-.cs-stat { font-size: clamp(2.75rem, 6vw, 4.5rem); line-height: 0.9; letter-spacing: -0.05em; }
-.cs-stat-label { font-size: 0.9375rem; font-weight: 600; }
+.cs-one { display: grid; gap: 0.75rem 3rem; align-items: end; }
+.cs-one-figure { font-size: clamp(4.5rem, 14vw, 9rem); line-height: 0.85; letter-spacing: -0.05em; }
+.cs-one-text { max-width: 30rem; font-size: 1.0625rem; font-weight: 500; line-height: 1.55; }
 
 /* end */
 .cs-end { padding-top: 2rem; padding-bottom: 2.5rem; }
@@ -444,7 +444,8 @@
   .cs-section { padding: 7rem 2rem; }
   .cs-brief, .cs-principles, .cs-craft, .cs-reflect { padding-block: 5rem; }
   .cs-details { grid-template-columns: repeat(2, 1fr); }
-  .cs-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cs-one { grid-template-columns: auto 1fr; }
+  .cs-one-text { padding-bottom: 0.6rem; }
 }
 
 /* ---------- ≥900px ---------- */
