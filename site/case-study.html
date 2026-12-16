@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=12" />
-  <link rel="stylesheet" href="case-study.css?v=10" />
+  <link rel="stylesheet" href="case-study.css?v=12" />
 </head>
 <body class="cs">
 <a class="skip-link" href="#content">Skip to content</a>
@@ -325,13 +325,43 @@
         <p class="cs-prose-sm">A playful page still has to work for everyone, on every screen.</p>
       </div>
 
-      <ul class="cs-details">
-        <li><h3>Keyboard first</h3><p>Arrow keys turn the lamp, Enter changes the glow, Escape switches it off from anywhere. A skip link jumps past the nav.</p></li>
-        <li><h3>Calmer motion</h3><p>With reduced motion on, nothing slides, zooms or squeezes. Fades stay, and the lamplight rests in the middle of the screen.</p></li>
-        <li><h3>High contrast</h3><p>In forced-colours mode the effects step aside and the controls keep proper outlines.</p></li>
-        <li><h3>Cheap to draw</h3><p>Moving parts use transform and opacity only. The breathing glow and the lamplight never repaint the page.</p></li>
-        <li><h3>A cursor with character</h3><p>The SMISKI keychain hangs from the pointer, lights up lime over anything clickable and glows warm at night.</p></li>
-        <li><h3>Made for thumbs</h3><p>Every small link has a tap area of at least 44px, and the hero lamp grows on phones where he matters most.</p></li>
+      <!-- three details shown, the rest named in a line -->
+      <div class="cs-shown">
+        <figure class="cs-shown-item">
+          <div class="cs-shown-media">
+            <img src="images/case-study/keyboard.webp" alt="The lamp focused from the keyboard: a lime ring around it, a key guide in the corner, and the lamp lit at Low" width="900" height="872" loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <h3>Keyboard first</h3>
+            <p>Focus the lamp and the hint swaps to the keys: arrows turn him, Enter changes the glow, Escape switches him off from anywhere.</p>
+          </figcaption>
+        </figure>
+        <figure class="cs-shown-item">
+          <div class="cs-shown-media cs-cursors" role="img" aria-label="The three cursors: an arrow with the SMISKI keychain hanging from it, the same lit lime over a link, and a warm glowing version at night">
+            <span><img src="images/cursor/cursor@2x.png" alt="" width="60" height="128" /><small>Resting</small></span>
+            <span><img src="images/cursor/cursor-lit@2x.png" alt="" width="65" height="128" /><small>Over a link</small></span>
+            <span class="is-night"><img src="images/cursor/cursor-night@2x.png" alt="" width="87" height="128" /><small>At night</small></span>
+          </div>
+          <figcaption>
+            <h3>A cursor with character</h3>
+            <p>The SMISKI keychain hangs from the pointer, lights up lime over anything clickable and glows warm once the page goes dark.</p>
+          </figcaption>
+        </figure>
+        <figure class="cs-shown-item">
+          <div class="cs-shown-media">
+            <img src="images/case-study/forced-colors.webp" alt="The opening screen in high-contrast mode: black background, plain white and yellow text, the glow effects gone and the buttons outlined" width="1200" height="750" loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <h3>High contrast</h3>
+            <p>In forced-colours mode the glow and blur step aside, and every control keeps a clear outline in the system's own colours.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <ul class="cs-also">
+        <li><strong>Calmer motion.</strong> With reduced motion on, nothing slides or squeezes; fades stay.</li>
+        <li><strong>Cheap to draw.</strong> Moving parts use transform and opacity only.</li>
+        <li><strong>Made for thumbs.</strong> Every small link has a tap area of at least 44px.</li>
       </ul>
     </div>
   </section>
@@ -355,12 +385,56 @@
       <div class="cs-prose">
         <p>
           The lamp's appeal was never its spec sheet. It was the tap. Building the page around that one gesture made
-          a five-second interaction into something people play with, and it gave the product a personality a grid of photos can't.
+          a five-second interaction into something to play with, and it gave the product a personality a grid of photos can't.
         </p>
         <p>
-          The same approach would carry to any object with a signature moment: a speaker that glows, a toy that moves,
-          a light that changes colour. Find the gesture, then let the page answer it.
+          The lesson carries past this one lamp: find the gesture a product is loved for, then let the page answer it.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHERE IT COULD GO ============ -->
+  <!-- concepts, clearly marked as such: nothing here is a real product page or a way to buy one -->
+  <section class="cs-section cs-future" aria-labelledby="future-title">
+    <div class="container">
+      <div class="cs-split cs-split-end">
+        <div>
+          <p class="cs-label">08 · Where it could go</p>
+          <h2 class="font-display cs-h2" id="future-title">Every SMISKI has a moment.</h2>
+        </div>
+        <p class="cs-prose-sm">SMISKI figures glow in the dark, and each one is caught in the middle of something. That's a product line full of signature moments. Three concepts for what a page could do with them.</p>
+      </div>
+
+      <div class="cs-ideas">
+        <!-- the one concept that can be shown, so it is: the room light goes off and the shelf glows -->
+        <article class="cs-idea cs-idea-wide">
+          <div class="cs-shelf" data-shelf>
+            <div class="cs-shelf-row" aria-hidden="true">
+              <div class="cs-lamp cs-lamp-still"><span class="cs-lamp-air"></span><img src="images/spin/spin-04.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></div>
+              <div class="cs-lamp cs-lamp-still"><span class="cs-lamp-air"></span><img src="images/spin/spin-01.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></div>
+              <div class="cs-lamp cs-lamp-still"><span class="cs-lamp-air"></span><img src="images/spin/spin-16.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></div>
+            </div>
+            <button type="button" class="cs-live-switch cs-shelf-switch" data-shelf-switch>Turn the room light off</button>
+          </div>
+          <div class="cs-idea-copy">
+            <p class="cs-idea-num font-display">01</p>
+            <h3 class="cs-idea-title">Lights out, for the whole shelf</h3>
+            <p>A series page with a room light. Switch it off and the page goes dark, and every figure glows the way it does on a real shelf at night. Try it here, sketched with the Touch Light's own photos.</p>
+          </div>
+        </article>
+
+        <article class="cs-idea">
+          <p class="cs-idea-num font-display">02</p>
+          <h3 class="cs-idea-title">Every pose is a gesture</h3>
+          <p>Each figure is posed mid-moment: hiding, stretching, carrying something. On its page, that moment is the control. A figure that's hiding peeks out when you come close; one that's stretching stretches as you drag.</p>
+        </article>
+
+        <article class="cs-idea">
+          <p class="cs-idea-num font-display">03</p>
+          <h3 class="cs-idea-title">A manual you can touch</h3>
+          <p>Setup and care told on the object itself. Tap the base and it turns over to show the port; hold it and the battery fills. The charging section here is the first step of that.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -419,6 +493,15 @@
   document.querySelector('[data-lamp="cover"]').addEventListener('click', () => stepLamp('cover'));
   document.querySelector('[data-lamp-switch="demo"]').addEventListener('click', () => stepLamp('demo'));
   document.querySelector('[data-lamp="demo"]').addEventListener('click', () => stepLamp('demo'));
+
+  // Concept 01: the room light. Off, the shelf goes dark and every figure glows.
+  const shelf = document.querySelector('[data-shelf]');
+  const shelfSwitch = document.querySelector('[data-shelf-switch]');
+  shelfSwitch.addEventListener('click', () => {
+    const dark = !shelf.classList.contains('is-dark');
+    shelf.classList.toggle('is-dark', dark);
+    shelfSwitch.textContent = dark ? 'Turn the room light on' : 'Turn the room light off';
+  });
 
   // Lights out, before and after: the range input is the control (drag, tap or arrow keys);
   // the night capture is clipped to the left of the line

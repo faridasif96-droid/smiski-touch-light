@@ -413,11 +413,60 @@
 
 /* craft */
 .cs-craft { background: var(--sage); }
-.cs-details { margin-top: 2.5rem; display: grid; column-gap: 2.5rem; list-style: none; }
-/* a compact list, not six cards: these support the story, they don't carry it */
-.cs-details li { border-top: 1px solid rgba(23, 37, 28, 0.22); padding: 1rem 0 1.25rem; }
-.cs-details h3 { font-size: 1.0625rem; font-weight: 700; }
-.cs-details p { margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.6; color: rgba(23, 37, 28, 0.8); }
+/* three details shown with the real thing, the rest named in one line */
+.cs-shown { margin-top: 2.5rem; display: grid; gap: 2.25rem; }
+.cs-shown-item h3 { margin-top: 1rem; font-size: 1.0625rem; font-weight: 700; }
+.cs-shown-item p { margin-top: 0.4rem; font-size: 0.9375rem; line-height: 1.6; color: rgba(23, 37, 28, 0.8); }
+.cs-shown-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--ink-deep);
+  box-shadow: 0 1px 2px rgba(13, 23, 16, 0.1), 0 18px 36px -22px rgba(13, 23, 16, 0.45);
+}
+.cs-shown-media > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.cs-cursors { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--cream); }
+.cs-cursors span { display: grid; place-content: center; justify-items: center; gap: 0.75rem; padding: 1rem 0.75rem; text-align: center; }
+.cs-cursors span.is-night { background: var(--ink); color: var(--cream); }
+.cs-cursors img { width: auto; height: 4rem; }
+.cs-cursors small { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.cs-also { margin-top: 2.5rem; display: grid; gap: 0.75rem 2.5rem; list-style: none; border-top: 1px solid rgba(23, 37, 28, 0.22); padding-top: 1.25rem; font-size: 0.9375rem; line-height: 1.55; color: rgba(23, 37, 28, 0.85); }
+.cs-also strong { color: var(--ink); }
+
+/* where it could go: concepts, on dark */
+.cs-future { background: var(--ink); color: var(--cream); }
+.cs-future .cs-label { color: var(--lime); }
+.cs-future .cs-prose-sm { color: rgba(243, 240, 231, 0.78); }
+.cs-ideas { margin-top: 3rem; display: grid; gap: 1rem; }
+.cs-idea {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  border-radius: 24px;
+  border: 1px solid rgba(243, 240, 231, 0.14);
+  background: rgba(243, 240, 231, 0.04);
+  padding: 1.75rem;
+}
+.cs-idea p:last-child { font-size: 0.9375rem; line-height: 1.65; color: rgba(243, 240, 231, 0.78); }
+.cs-idea-num { font-size: 2.25rem; line-height: 1; color: var(--lime); }
+.cs-idea-title { margin-top: 0.75rem; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+.cs-idea-copy { display: grid; gap: 0.6rem; align-content: center; }
+/* the shelf: a lit room by default; with the room light off it goes dark and the figures glow */
+.cs-shelf {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  border-radius: 18px;
+  background: var(--sage);
+  padding: 1.5rem 1rem 1.25rem;
+  transition: background-color 900ms var(--ease-out-expo);
+}
+.cs-shelf.is-dark { background: #060d08; }
+.cs-shelf-row { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.cs-shelf .cs-lamp { --g: 0; }
+.cs-shelf.is-dark .cs-lamp { --g: 0.6; }
+.cs-shelf-switch:focus-visible { outline-color: var(--ink); }
+.cs-shelf.is-dark .cs-shelf-switch:focus-visible { outline-color: var(--lime); }
 
 /* numbers */
 .cs-numbers { background: var(--lime); padding-block: 2.5rem; }
@@ -443,7 +492,6 @@
   .cs-meta { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .cs-section { padding: 7rem 2rem; }
   .cs-brief, .cs-principles, .cs-craft, .cs-reflect { padding-block: 5rem; }
-  .cs-details { grid-template-columns: repeat(2, 1fr); }
   .cs-one { grid-template-columns: auto 1fr; }
   .cs-one-text { padding-bottom: 0.6rem; }
 }
@@ -482,7 +530,11 @@
   .cs-phone { grid-template-columns: 1fr; gap: 0.75rem; align-items: start; }
   .cs-artefact-tall { width: min(100%, 22rem); }
   .cs-h3 { font-size: 3rem; }
-  .cs-details { grid-template-columns: repeat(3, 1fr); }
+  .cs-shown { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .cs-also { grid-template-columns: repeat(3, 1fr); }
+  .cs-ideas { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .cs-idea { border-radius: 30px; padding: 2rem; }
+  .cs-idea-wide { grid-column: 1 / -1; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
