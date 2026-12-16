@@ -291,6 +291,8 @@
 .cs-moment { margin-top: 3rem; display: grid; gap: 1.5rem; align-items: center; }
 .cs-moment-copy { max-width: 28rem; }
 .cs-moment-copy .cs-h3 { margin-top: 0.75rem; }
+/* a sentence, not a label: it introduces the moment without looking like an unnumbered section */
+.cs-lead-in { font-size: 1.0625rem; font-weight: 500; color: rgba(23, 37, 28, 0.7); }
 /* in the brief, the finished page sits under the text, a step apart */
 .cs-brief .cs-moment-wide { margin-top: 3.5rem; }
 .cs-moment-copy > p:last-child { margin-top: 1rem; font-size: 1rem; line-height: 1.65; color: rgba(23, 37, 28, 0.82); }
@@ -442,6 +444,17 @@
 .cs-shelf .cs-lamp { --g: 0; }
 .cs-shelf.is-dark .cs-lamp { --g: 0.6; }
 .cs-shelf-switch:focus-visible { outline-color: var(--ink); }
+/* on phones the three lamps overlap a little and the shelf runs to the card's edges,
+   so each one is big enough for its glow to read */
+@media (max-width: 639px) {
+  .cs-idea-wide { padding: 0.625rem 0.625rem 1.75rem; }
+  .cs-idea-wide .cs-idea-copy { padding-inline: 1.125rem; }
+  .cs-shelf { padding: 1.25rem 0.5rem 1rem; }
+  .cs-shelf-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 3rem; }
+  /* scaled from the floor up, so they grow into the room above and keep one baseline */
+  .cs-shelf-row .cs-lamp { scale: 1.35; transform-origin: 50% 100%; }
+  .cs-shelf-row .cs-lamp:nth-child(2) { z-index: 1; }
+}
 .cs-shelf.is-dark .cs-shelf-switch:focus-visible { outline-color: var(--lime); }
 
 /* numbers */
