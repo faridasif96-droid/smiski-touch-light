@@ -162,59 +162,8 @@
 .cs-card-title { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
 .cs-card p { font-size: 0.9375rem; line-height: 1.6; opacity: 0.85; }
 
-/* before / after */
-.cs-compare-grid { margin-top: 3rem; display: grid; gap: 1rem; }
-.cs-listing,
-.cs-live {
-  display: grid;
-  overflow: hidden;
-  border-radius: 24px;
-}
-.cs-listing { background: #fff; border: 1px solid rgba(23, 37, 28, 0.12); }
-/* both sides start from the identical stage: same cut-out, same size, same backdrop */
-.cs-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: radial-gradient(ellipse 70% 70% at 50% 60%, #1b2a1f, var(--ink-deep) 75%);
-}
-.cs-stage > img,
-.cs-stage > .cs-lamp {
-  position: absolute;
-  top: 8%;
-  left: 50%;
-  translate: -50% 0;
-  height: 84%;
-  width: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: contain;
-}
-.cs-listing-copy,
-.cs-live-copy { padding: 1.5rem; }
-.cs-listing-kicker {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(23, 37, 28, 0.65);
-}
-.cs-listing-name { margin-top: 0.35rem; font-size: 1.25rem; font-weight: 700; }
-.cs-specs { margin-top: 1rem; list-style: none; font-size: 0.875rem; }
-.cs-specs li {
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid rgba(23, 37, 28, 0.12);
-  padding: 0.6rem 0;
-}
-.cs-specs li span:first-child { color: rgba(23, 37, 28, 0.65); }
-
-.cs-live { background: var(--ink-deep); color: var(--cream); }
-.cs-live-copy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-.cs-live-copy .cs-listing-kicker { width: 100%; }
-.cs-live-state { font-size: 2.5rem; line-height: 1; letter-spacing: -0.04em; }
-.cs-live-switch,
+/* the lime pill switch: the shelf's room light and the closing link */
+.cs-switch,
 .cs-end-link {
   display: inline-flex;
   align-items: center;
@@ -229,9 +178,9 @@
   text-transform: uppercase;
   transition: background-color 200ms ease, transform 160ms var(--ease-out);
 }
-.cs-live-switch:hover { background: #e6ff9a; }
-.cs-live-switch:active, .cs-end-link:active { transform: scale(0.97); }
-.cs-live-switch:focus-visible, .cs-end-link:focus-visible { outline-color: var(--lime); }
+.cs-switch:hover { background: #e6ff9a; }
+.cs-switch:active, .cs-end-link:active { transform: scale(0.97); }
+.cs-switch:focus-visible, .cs-end-link:focus-visible { outline-color: var(--lime); }
 
 /* process: each step beside the working file behind it */
 .cs-process { background: var(--ink); color: var(--cream); }
@@ -258,8 +207,7 @@
 }
 .cs-step-tag-alt { border-color: rgba(243, 240, 231, 0.5); color: var(--cream); }
 .cs-step-title { margin-top: 0.5rem; font-size: 1.375rem; font-weight: 700; }
-.cs-proc-copy p,
-.cs-proc-pair p { font-size: 0.9375rem; line-height: 1.65; color: rgba(243, 240, 231, 0.78); }
+.cs-proc-copy p { font-size: 0.9375rem; line-height: 1.65; color: rgba(243, 240, 231, 0.78); }
 .cs-proc code,
 .cs-artefact code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.9em; }
 
@@ -289,16 +237,6 @@
 .cs-notes-body { padding: 0 1.5rem 1.5rem; }
 .cs-notes-body .cs-diff { margin-top: 0; }
 .cs-plan-source { margin-top: 1rem; font-size: 0.8125rem; color: rgba(243, 240, 231, 0.65); }
-
-.cs-proc-pair {
-  margin-top: 2.5rem;
-  display: grid;
-  gap: 2rem;
-  list-style: none;
-  border-top: 1px solid rgba(243, 240, 231, 0.18);
-  padding-top: 2.5rem;
-}
-.cs-proc-pair li { display: grid; gap: 0.6rem; align-content: start; max-width: 30rem; }
 
 /* the plans, as a strip of 18: 012 is the one shown, 015 the one reverted */
 .cs-plan-strip { margin-top: 1rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem; list-style: none; }
@@ -561,12 +499,9 @@
   .cs-split-end { align-items: end; }
   .cs-cards { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
   .cs-card { min-height: 15rem; border-radius: 30px; padding: 2rem; }
-  .cs-compare-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  .cs-listing, .cs-live { border-radius: 30px; }
   .cs-proc { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; margin-top: 3rem; padding-top: 3rem; }
   .cs-proc-flip .cs-artefact { order: -1; }
   .cs-proc-flip { grid-template-columns: 1.2fr 0.8fr; }
-  .cs-proc-pair { grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; padding-top: 3rem; }
   .cs-proc-figs { grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; padding-top: 3rem; }
   .cs-notes summary, .cs-notes-body { padding-inline: 2rem; }
   .cs-notes summary { padding-block: 2rem; }
@@ -593,16 +528,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cs-live-switch:active, .cs-end-link:active, .cs-lamp:active, .cs-nav-link:hover [aria-hidden] { transform: none; }
+  .cs-switch:active, .cs-end-link:active, .cs-lamp:active, .cs-nav-link:hover [aria-hidden] { transform: none; }
 }
 @media (forced-colors: active) {
   .cs-lamp-air { display: none; }
   .cs-lamp img { filter: none; }
-  .cs-live-switch, .cs-end-link { border: 1px solid ButtonText; }
+  .cs-switch, .cs-end-link { border: 1px solid ButtonText; }
 }
 
-/* contrast fixes: olive is too light for small labels on sage, and the live card's
-   kicker is lime on its dark card */
+/* contrast fix: olive is too light for small labels on sage */
 .cs-principles .cs-label,
 .cs-craft .cs-label { color: #3a5212; }
-.cs-live .cs-listing-kicker { color: var(--lime); }
