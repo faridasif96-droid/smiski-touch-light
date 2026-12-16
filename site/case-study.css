@@ -469,6 +469,17 @@
 .cs-shelf.is-dark .cs-shelf-switch:focus-visible { outline-color: var(--lime); }
 
 /* numbers */
+.cs-results { margin-top: 2.5rem; display: grid; gap: 0 2.5rem; }
+.cs-results > div { border-top: 1px solid rgba(23, 37, 28, 0.22); padding-block: 1.25rem 1.5rem; }
+.cs-results dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #3a5212; }
+.cs-results dd { margin-top: 0.6rem; font-size: clamp(2.75rem, 6vw, 3.75rem); line-height: 1; letter-spacing: -0.03em; }
+.cs-results dd span { font-family: 'DM Sans', sans-serif; font-size: 1rem; letter-spacing: 0; color: rgba(23, 37, 28, 0.7); }
+.cs-results p { margin-top: 0.75rem; max-width: 22rem; font-size: 0.9375rem; line-height: 1.6; color: rgba(23, 37, 28, 0.8); }
+/* the honest gap: what hasn't been tested yet, set apart so it isn't buried */
+.cs-next { margin-top: 2rem; display: grid; gap: 0.5rem 2.5rem; border-radius: 20px; background: rgba(203, 214, 191, 0.55); padding: 1.5rem; }
+.cs-next h3 { font-size: 1.0625rem; font-weight: 700; }
+.cs-next p { max-width: 40rem; font-size: 0.9375rem; line-height: 1.65; color: rgba(23, 37, 28, 0.82); }
+
 .cs-numbers { background: var(--lime); padding-block: 2.5rem; }
 .cs-one { display: grid; gap: 0.75rem 3rem; align-items: end; }
 .cs-one-figure { font-size: clamp(4.5rem, 14vw, 9rem); line-height: 0.85; letter-spacing: -0.05em; }
@@ -482,7 +493,7 @@
 .cs-lamp-still:active { transform: none; }
 
 /* pacing: the comparison, process and moments get the room; the supporting sections are tighter */
-.cs-brief, .cs-principles, .cs-craft, .cs-reflect { padding-block: 3.5rem; }
+.cs-brief, .cs-principles, .cs-craft, .cs-outcome { padding-block: 3.5rem; }
 .cs-end-link { margin-top: 1.5rem; }
 
 /* ---------- ≥640px ---------- */
@@ -491,7 +502,9 @@
   .cs-cover-card { border-radius: 28px; padding: 3rem; }
   .cs-meta { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .cs-section { padding: 7rem 2rem; }
-  .cs-brief, .cs-principles, .cs-craft, .cs-reflect { padding-block: 5rem; }
+  .cs-brief, .cs-principles, .cs-craft, .cs-outcome { padding-block: 5rem; }
+  .cs-results { grid-template-columns: repeat(3, 1fr); }
+  .cs-next { grid-template-columns: 16rem 1fr; }
   .cs-one { grid-template-columns: auto 1fr; }
   .cs-one-text { padding-bottom: 0.6rem; }
 }

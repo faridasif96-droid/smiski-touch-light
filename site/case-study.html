@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=12" />
-  <link rel="stylesheet" href="case-study.css?v=12" />
+  <link rel="stylesheet" href="case-study.css?v=14" />
 </head>
 <body class="cs">
 <a class="skip-link" href="#content">Skip to content</a>
@@ -152,6 +152,15 @@
           </figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ THE NUMBER ============ -->
+  <!-- one figure, the one the whole page is built on -->
+  <section class="cs-section cs-numbers" aria-label="The project in one number">
+    <div class="container cs-one">
+      <p class="font-display cs-one-figure">1 tap</p>
+      <p class="cs-one-text">is all it takes to turn the whole page to night. Everything else on the site, from the spin to the picker to the goodnight, grew out of that one gesture.</p>
     </div>
   </section>
 
@@ -366,30 +375,27 @@
     </div>
   </section>
 
-  <!-- ============ THE NUMBER ============ -->
-  <!-- one figure, the one the whole page is built on -->
-  <section class="cs-section cs-numbers" aria-label="The project in one number">
-    <div class="container cs-one">
-      <p class="font-display cs-one-figure">1 tap</p>
-      <p class="cs-one-text">is all it takes to turn the whole page to night. Everything else on the site, from the spin to the picker to the goodnight, grew out of that one gesture.</p>
-    </div>
-  </section>
-
-  <!-- ============ REFLECTION ============ -->
-  <section class="cs-section cs-reflect" aria-labelledby="reflect-title">
-    <div class="container cs-split">
-      <div>
-        <p class="cs-label">07 · What it showed</p>
-        <h2 class="font-display cs-h2" id="reflect-title">Small products deserve a moment.</h2>
+  <!-- ============ OUTCOME ============ -->
+  <!-- only what can be checked: measured on the live page, or counted in the repo. No users yet, and it says so. -->
+  <section class="cs-section cs-outcome" aria-labelledby="outcome-title">
+    <div class="container">
+      <div class="cs-split cs-split-end">
+        <div>
+          <p class="cs-label">07 · Outcome</p>
+          <h2 class="font-display cs-h2" id="outcome-title">Live, light, and still steady.</h2>
+        </div>
+        <p class="cs-prose-sm">The site is public and finished. All the motion shipped without costing the page its speed or its footing. Measured on the page in Chrome.</p>
       </div>
-      <div class="cs-prose">
-        <p>
-          The lamp's appeal was never its spec sheet. It was the tap. Building the page around that one gesture made
-          a five-second interaction into something to play with, and it gave the product a personality a grid of photos can't.
-        </p>
-        <p>
-          The lesson carries past this one lamp: find the gesture a product is loved for, then let the page answer it.
-        </p>
+
+      <dl class="cs-results">
+        <div><dt>First load on a phone</dt><dd class="font-display">1.3 MB</dd><p>The opening screen, lamp photos included, in 50 requests. The rest loads as you scroll.</p></div>
+        <div><dt>Layout shift</dt><dd class="font-display">0.00</dd><p>Nothing jumps while the page loads, on phone or desktop, even with the opening animation playing.</p></div>
+        <div><dt>Motion plans shipped</dt><dd class="font-display">17 <span>of 18</span></dd><p>The one left out was measured, found slower, and rolled back rather than kept for looks.</p></div>
+      </dl>
+
+      <div class="cs-next">
+        <h3>Not yet tested with people.</h3>
+        <p>The page hasn't been put in front of anyone in a session, so it can't claim that people enjoyed it. The first test would ask one thing: without the "Tap him" hint, do people find the tap on their own? If they don't, the page's central idea is hidden.</p>
       </div>
     </div>
   </section>
@@ -403,7 +409,7 @@
           <p class="cs-label">08 · Where it could go</p>
           <h2 class="font-display cs-h2" id="future-title">Every SMISKI has a moment.</h2>
         </div>
-        <p class="cs-prose-sm">SMISKI figures glow in the dark, and each one is caught in the middle of something. That's a product line full of signature moments. Three concepts for what a page could do with them.</p>
+        <p class="cs-prose-sm">The lamp's appeal was never its spec sheet. It was the tap. Every SMISKI figure glows in the dark and is caught in the middle of something, so the whole line is full of moments like that. Three concepts for what a page could do with them.</p>
       </div>
 
       <div class="cs-ideas">
