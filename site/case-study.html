@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=12" />
-  <link rel="stylesheet" href="case-study.css?v=22" />
+  <link rel="stylesheet" href="case-study.css?v=24" />
 </head>
 <body class="cs">
 <a class="skip-link" href="#content">Skip to content</a>
@@ -155,11 +155,16 @@
       <!-- each step shows the working file behind it, not a description of it -->
       <div class="cs-proc-figs">
         <figure class="cs-fig">
-          <div class="cs-fig-media"><img src="images/case-study/spin-contact-sheet.webp" alt="Contact sheet of the 18 spin frames: the lamp seen from the front, side, back and round to the front again" width="1496" height="992" loading="lazy" decoding="async" /></div>
+          <div class="cs-fig-media cs-spin" data-spin tabindex="0" role="slider" aria-label="Turn the lamp through the 18 frames" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1" aria-valuetext="Frame 1 of 18">
+            <img src="images/spin/spin-01.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" draggable="false" data-spin-img />
+            <span class="cs-spin-hint" aria-hidden="true"><span class="cs-spin-hint-drag">Drag to turn him</span><span class="cs-spin-hint-keys">&larr; &rarr; to turn him</span></span>
+            <span class="cs-spin-count" aria-hidden="true"><span data-spin-count>01</span> / 18</span>
+            <ol class="cs-spin-ticks" aria-hidden="true"><li class="is-on"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+          </div>
           <figcaption>
             <span class="cs-step-tag">Capture</span>
             <h3 class="cs-step-title">A turntable in 18 frames</h3>
-            <p>Hand-held photos all the way round, cut out from their backgrounds. Drag the lamp on the site and it steps through these 18 frames.</p>
+            <p>Hand-held photos all the way round, cut out from their backgrounds. These 18 frames are the whole spin: drag him here and you're turning the real thing.</p>
           </figcaption>
         </figure>
         <figure class="cs-fig">
@@ -178,11 +183,12 @@
           <span class="cs-step-tag">Polish</span>
           <h3 class="cs-step-title">18 written motion plans</h3>
           <p>Every animation was audited, and each fix was written up before it was made: the problem, the code, the target, and how to check it. In plan 012, the brightness picker stopped repainting a 110px shadow on every frame; now the glow is drawn once and only fades.</p>
-          <ol class="cs-plan-strip" aria-label="The 18 motion plans: 17 done, 1 reverted">
-            <li>001</li><li>002</li><li>003</li><li>004</li><li>005</li><li>006</li>
-            <li>007</li><li>008</li><li>009</li><li>010</li><li>011</li><li class="is-current">012</li>
-            <li>013</li><li>014</li><li class="is-reverted">015</li><li>016</li><li>017</li><li>018</li>
+          <ol class="cs-plan-strip" aria-label="The 18 motion plans: 17 done, 1 reverted. Pick one to read its title">
+            <li><button type="button" aria-pressed="false" data-plan="001" data-title="Stop the lamp growing when the pointer is over the hero" data-status="Done">001</button></li><li><button type="button" aria-pressed="false" data-plan="002" data-title="Replace the two &ldquo;animate everything&rdquo; transitions" data-status="Done">002</button></li><li><button type="button" aria-pressed="false" data-plan="003" data-title="Only play hover motion on devices that can hover" data-status="Done">003</button></li><li><button type="button" aria-pressed="false" data-plan="004" data-title="Make the glow &ldquo;breathing&rdquo; loop cheap to draw" data-status="Done">004</button></li><li><button type="button" aria-pressed="false" data-plan="005" data-title="Give the buttons a press" data-status="Done">005</button></li><li><button type="button" aria-pressed="false" data-plan="006" data-title="Add shared easing tokens and retune the photo zooms" data-status="Done">006</button></li>
+            <li><button type="button" aria-pressed="false" data-plan="007" data-title="Reduced motion: drop movement, keep the fades" data-status="Done">007</button></li><li><button type="button" aria-pressed="false" data-plan="008" data-title="Check the Low/Mid/High photo crossfade for double exposure" data-status="Done">008</button></li><li><button type="button" aria-pressed="false" data-plan="009" data-title="Let the spin coast after a flick" data-status="Done">009</button></li><li><button type="button" aria-pressed="false" data-plan="010" data-title="Add a one-time hero entrance on load" data-status="Done">010</button></li><li><button type="button" aria-pressed="false" data-plan="011" data-title="Animate the brightness readout when the level changes" data-status="Done">011</button></li><li><button type="button" aria-pressed="true" data-plan="012" data-title="Fade the picker&rsquo;s glow instead of animating box-shadow" data-status="Done">012</button></li>
+            <li><button type="button" aria-pressed="false" data-plan="013" data-title="Give the three hover arrows one timing" data-status="Done">013</button></li><li><button type="button" aria-pressed="false" data-plan="014" data-title="Fold hand-typed curves into the shared easing tokens" data-status="Done">014</button></li><li><button type="button" class="is-reverted" aria-pressed="false" data-plan="015" data-title="Grow the lamplight pool with scale, not a repainted gradient" data-status="Reverted, measured slower">015</button></li><li><button type="button" aria-pressed="false" data-plan="016" data-title="Let the Off button appear instead of popping in" data-status="Done">016</button></li><li><button type="button" aria-pressed="false" data-plan="017" data-title="Rise the hero pill&rsquo;s label in, like the picker readout" data-status="Done">017</button></li><li><button type="button" aria-pressed="false" data-plan="018" data-title="Let &ldquo;Goodnight, SMISKI.&rdquo; land" data-status="Done">018</button></li>
           </ol>
+          <p class="cs-plan-read" aria-live="polite" data-plan-read><strong>Plan 012 &middot; Done.</strong> Fade the picker&rsquo;s glow instead of animating box-shadow</p>
         </div>
         <!-- the working notes stay one click away, so the section reads as decisions first -->
         <details class="cs-notes">
@@ -238,9 +244,24 @@
           <h3 class="font-display cs-h3 cs-h3-sm">Pick your glow.</h3>
           <figure class="cs-browser">
             <div class="cs-browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="images/case-study/picker-night.webp" alt="The brightness picker at night, set to Mid, with a photo of the lamp glowing in a round frame" width="1600" height="1000" loading="lazy" decoding="async" />
+            <div class="cs-picker" data-picker>
+              <div class="cs-picker-photo is-off" data-picker-photo>
+                <img src="images/glow-low.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async" class="is-on" />
+                <img src="images/glow-medium.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async" />
+                <img src="images/glow-high.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async" />
+              </div>
+              <div class="cs-picker-side">
+                <p class="cs-picker-read" aria-live="polite"><span class="font-display" data-picker-name>Off</span><span data-picker-desc>Resting in the dark until you tap.</span></p>
+                <div class="cs-picker-modes" role="group" aria-label="Brightness">
+                  <button type="button" aria-pressed="true" data-picker-mode="0">Off</button>
+                  <button type="button" aria-pressed="false" data-picker-mode="1">Low</button>
+                  <button type="button" aria-pressed="false" data-picker-mode="2">Mid</button>
+                  <button type="button" aria-pressed="false" data-picker-mode="3">High</button>
+                </div>
+              </div>
+            </div>
           </figure>
-          <p class="cs-moment-text">A real photo for each level crossfades as you choose, with a line about the mood it suits. Picking here lights the lamp at the top too, because every control drives the same lamp.</p>
+          <p class="cs-moment-text">Try it: a real photo for each level crossfades as you choose, with a line about the mood it suits. On the site, picking here lights the lamp at the top too, because every control drives the same lamp.</p>
         </article>
         <article class="cs-moment-card">
           <h3 class="font-display cs-h3 cs-h3-sm">The boring bits, made kind.</h3>
@@ -370,13 +391,14 @@
 
         <!-- 02 and 03 as three-frame storyboards, drawn with the Touch Light's own photos -->
         <article class="cs-idea">
-          <ol class="cs-board" aria-label="Storyboard: the pointer is far away and he faces away; it comes closer and he turns; it arrives and he faces you">
-            <li><div class="cs-board-frame"><img src="images/spin/spin-10.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /><img class="cs-board-cursor" src="images/cursor/cursor@2x.png" alt="" width="60" height="128" style="--x: 82%; --y: 12%" /></div><span>Far away</span></li>
-            <li><div class="cs-board-frame"><img src="images/spin/spin-05.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /><img class="cs-board-cursor" src="images/cursor/cursor@2x.png" alt="" width="60" height="128" style="--x: 70%; --y: 32%" /></div><span>Closer</span></li>
-            <li><div class="cs-board-frame"><img src="images/spin/spin-01.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /><img class="cs-board-cursor" src="images/cursor/cursor-lit@2x.png" alt="" width="65" height="128" style="--x: 60%; --y: 48%" /></div><span>Face to face</span></li>
-          </ol>
+          <!-- the concept, working: the closer the pointer, the more he turns to face it -->
+          <div class="cs-turn" data-turn>
+            <img src="images/spin/spin-10.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" draggable="false" data-turn-img />
+            <p class="cs-turn-hint" aria-hidden="true"><span class="cs-turn-hint-hover">Bring your pointer close</span><span class="cs-turn-hint-touch">Drag toward him</span></p>
+          </div>
+          <label class="cs-turn-range"><span>How close</span><input type="range" min="0" max="100" value="0" data-turn-range aria-label="How close the pointer is, from far away to right next to him" /></label>
           <h3 class="cs-idea-title">Every pose is a gesture</h3>
-          <p>Each figure is posed mid-moment: hiding, stretching, carrying something. On its page, that moment is the control. Sketched here with the lamp: he faces away, then turns to look at you as the pointer comes close.</p>
+          <p>Each figure is posed mid-moment: hiding, stretching, carrying something. On its page, that moment is the control. Sketched here with the lamp: he faces away, and turns to look at you as your pointer comes close.</p>
         </article>
         <article class="cs-idea">
           <ol class="cs-board" aria-label="Storyboard: tap the lamp's base; he turns over to show the charging port; hold, and the battery fills">
@@ -445,6 +467,111 @@
     const dark = !shelf.classList.contains('is-dark');
     shelf.classList.toggle('is-dark', dark);
     shelfSwitch.textContent = dark ? 'Turn the room light on' : 'Turn the room light off';
+  });
+
+  // ---------- Capture: the 18 real frames, turned by drag or arrow keys ----------
+  const spin = document.querySelector('[data-spin]');
+  const spinImg = spin.querySelector('[data-spin-img]');
+  const spinCount = spin.querySelector('[data-spin-count]');
+  const spinTicks = spin.querySelectorAll('.cs-spin-ticks li');
+  const FRAMES = 18, PX_PER_FRAME = 14;
+  const frameSrc = (i) => `images/spin/spin-${String(i + 1).padStart(2, '0')}.webp`;
+  let frame = 0;
+  function showFrame(i) {
+    frame = ((i % FRAMES) + FRAMES) % FRAMES;
+    spinImg.src = frameSrc(frame);
+    spinCount.textContent = String(frame + 1).padStart(2, '0');
+    spinTicks.forEach((t, n) => t.classList.toggle('is-on', n === frame));
+    spin.setAttribute('aria-valuenow', frame + 1);
+    spin.setAttribute('aria-valuetext', `Frame ${frame + 1} of 18`);
+  }
+  // fetch all 18 before they're needed, so the first drag doesn't flicker
+  new IntersectionObserver((entries, io) => {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    for (let i = 0; i < FRAMES; i++) { const img = new Image(); img.src = frameSrc(i); }
+  }, { rootMargin: '600px' }).observe(spin);
+  let dragX = null, dragFrame = 0;
+  spin.addEventListener('pointerdown', (e) => {
+    dragX = e.clientX; dragFrame = frame;
+    spin.setPointerCapture(e.pointerId);
+    spin.classList.add('is-dragging');
+  });
+  spin.addEventListener('pointermove', (e) => {
+    if (dragX === null) return;
+    showFrame(dragFrame - Math.round((e.clientX - dragX) / PX_PER_FRAME));
+  });
+  const endDrag = () => { dragX = null; spin.classList.remove('is-dragging'); };
+  spin.addEventListener('pointerup', endDrag);
+  spin.addEventListener('pointercancel', endDrag);
+  spin.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (e.key === 'Home') showFrame(0);
+    else if (e.key === 'End') showFrame(FRAMES - 1);
+    else if (step) showFrame(frame + step);
+    else return;
+    e.preventDefault();
+  });
+
+  // ---------- Pick your glow: the site's own photos and lines ----------
+  const MODES = [
+    { name: 'Off', desc: 'Resting in the dark until you tap.' },
+    { name: 'Low', desc: 'A soft glow for winding down.' },
+    { name: 'Mid', desc: 'Cozy light for late-night reading.' },
+    { name: 'High', desc: 'A bright little room companion.' },
+  ];
+  const picker = document.querySelector('[data-picker]');
+  const pickerPhoto = picker.querySelector('[data-picker-photo]');
+  const pickerImgs = pickerPhoto.querySelectorAll('img');
+  picker.querySelectorAll('[data-picker-mode]').forEach((btn, _, all) => {
+    btn.addEventListener('click', () => {
+      const m = Number(btn.dataset.pickerMode);
+      // no "off" photo exists: off shows the low photo, dimmed, as the site does
+      pickerPhoto.classList.toggle('is-off', m === 0);
+      pickerImgs.forEach((img, i) => img.classList.toggle('is-on', i === Math.max(m, 1) - 1));
+      all.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      picker.querySelector('[data-picker-name]').textContent = MODES[m].name;
+      picker.querySelector('[data-picker-desc]').textContent = MODES[m].desc;
+    });
+  });
+
+  // ---------- Concept 02: the closer the pointer, the more he turns to face it ----------
+  // frames 10 (back) through 1 (front) are one half-turn; closeness 0..1 picks one of them
+  const turn = document.querySelector('[data-turn]');
+  const turnImg = turn.querySelector('[data-turn-img]');
+  const turnRange = document.querySelector('[data-turn-range]');
+  new IntersectionObserver((entries, io) => {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    for (let i = 0; i < 10; i++) { const img = new Image(); img.src = frameSrc(i); }
+  }, { rootMargin: '600px' }).observe(turn);
+  function face(closeness) {
+    const c = Math.min(1, Math.max(0, closeness));
+    turnImg.src = frameSrc(Math.round(9 - c * 9));
+    turnRange.value = Math.round(c * 100);
+  }
+  function fromPointer(e) {
+    const r = turn.getBoundingClientRect();
+    const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height * 0.55));
+    // right on him is fully facing; past the card's own half-diagonal he looks away
+    face(1 - d / (Math.hypot(r.width, r.height) * 0.5));
+  }
+  turn.addEventListener('pointermove', fromPointer);
+  turn.addEventListener('pointerdown', fromPointer);
+  turn.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') face(0); });
+  turnRange.addEventListener('input', () => face(turnRange.value / 100));
+
+  // ---------- The 18 plans: pick one to read its title ----------
+  const planRead = document.querySelector('[data-plan-read]');
+  const planChips = document.querySelectorAll('[data-plan]');
+  planChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      planChips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      planRead.innerHTML = '';
+      const label = document.createElement('strong');
+      label.textContent = `Plan ${chip.dataset.plan} · ${chip.dataset.status}.`;
+      planRead.append(label, ' ' + chip.dataset.title);
+    });
   });
 
   // Lights out, before and after: the range input is the control (drag, tap or arrow keys);
