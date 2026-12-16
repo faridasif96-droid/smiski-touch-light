@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=12" />
-  <link rel="stylesheet" href="case-study.css?v=5" />
+  <link rel="stylesheet" href="case-study.css?v=9" />
 </head>
 <body class="cs">
 <a class="skip-link" href="#content">Skip to content</a>
@@ -50,7 +50,7 @@
       <div class="cs-cover-lamp">
         <button type="button" class="cs-lamp cs-lamp-btn" data-lamp="cover" data-level="0" aria-label="SMISKI lamp, off. Tap to glow">
           <span class="cs-lamp-air" aria-hidden="true"></span>
-          <img src="images/spin/spin-01.webp" alt="" width="900" height="1200" />
+          <img src="images/spin/spin-02.webp" alt="" width="900" height="1200" />
         </button>
         <p class="cs-lamp-hint" data-lamp-hint="cover" aria-hidden="true">Tap him</p>
       </div>
@@ -281,40 +281,35 @@
         </div>
       </div>
 
-      <div class="cs-moment">
-        <div class="cs-moment-copy">
+      <!-- B to D: the supporting moments, side by side as one group (heading, capture, words, in that order everywhere) -->
+      <div class="cs-moment-grid">
+        <article class="cs-moment-card">
           <p class="cs-moment-num font-display">B</p>
-          <h3 class="font-display cs-h3">Pick your glow.</h3>
-          <p>A real photo for each level crossfades as you choose, with a line about the mood it suits. Picking here lights the lamp at the top too, because every control drives the same lamp.</p>
-        </div>
-        <figure class="cs-browser">
-          <div class="cs-browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <img src="images/case-study/picker-night.webp" alt="The brightness picker at night, set to Mid, with a photo of the lamp glowing in a round frame" width="1600" height="1000" loading="lazy" decoding="async" />
-        </figure>
-      </div>
-
-      <div class="cs-moment cs-moment-flip">
-        <div class="cs-moment-copy">
+          <h3 class="font-display cs-h3 cs-h3-sm">Pick your glow.</h3>
+          <figure class="cs-browser">
+            <div class="cs-browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="images/case-study/picker-night.webp" alt="The brightness picker at night, set to Mid, with a photo of the lamp glowing in a round frame" width="1600" height="1000" loading="lazy" decoding="async" />
+          </figure>
+          <p class="cs-moment-text">A real photo for each level crossfades as you choose, with a line about the mood it suits. Picking here lights the lamp at the top too, because every control drives the same lamp.</p>
+        </article>
+        <article class="cs-moment-card">
           <p class="cs-moment-num font-display">C</p>
-          <h3 class="font-display cs-h3">The boring bits, made kind.</h3>
-          <p>Charging is three short steps and two figures that count up once they are fully on screen, so a half-finished scroll never leaves a wrong number showing.</p>
-        </div>
-        <figure class="cs-browser">
-          <div class="cs-browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <img src="images/case-study/charge-day.webp" alt="The charging section by day: a photo of a cable going into the lamp's base beside three numbered steps" width="1600" height="1000" loading="lazy" decoding="async" />
-        </figure>
-      </div>
-
-      <div class="cs-moment">
-        <div class="cs-moment-copy">
+          <h3 class="font-display cs-h3 cs-h3-sm">The boring bits, made kind.</h3>
+          <figure class="cs-browser">
+            <div class="cs-browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="images/case-study/charge-day.webp" alt="The charging section by day: a photo of a cable going into the lamp's base beside three numbered steps" width="1600" height="1000" loading="lazy" decoding="async" />
+          </figure>
+          <p class="cs-moment-text">Charging is three short steps and two figures that count up once they are fully on screen, so a half-finished scroll never leaves a wrong number showing.</p>
+        </article>
+        <article class="cs-moment-card">
           <p class="cs-moment-num font-display">D</p>
-          <h3 class="font-display cs-h3">One last tap.</h3>
-          <p>The page ends on the lamp, not a sales pitch. Leave the light on for him a little longer, or say goodnight and let the room stay dark for a beat.</p>
-        </div>
-        <figure class="cs-browser">
-          <div class="cs-browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <img src="images/case-study/send-off-night.webp" alt="The closing card at night: the lamp glowing beside the words One last tap and a Lights out, goodnight button" width="1600" height="1000" loading="lazy" decoding="async" />
-        </figure>
+          <h3 class="font-display cs-h3 cs-h3-sm">One last tap.</h3>
+          <figure class="cs-browser">
+            <div class="cs-browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="images/case-study/send-off-night.webp?v=2" alt="The closing card at night, close up: the lamp glowing beside the words One last tap and a Lights out, goodnight button" width="1600" height="1000" loading="lazy" decoding="async" />
+          </figure>
+          <p class="cs-moment-text">The page ends on the lamp, not a sales pitch. Leave the light on for him a little longer, or say goodnight and let the room stay dark for a beat.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -377,9 +372,10 @@
   <section class="cs-section cs-end">
     <div class="container">
       <div class="send-off cs-end-card">
-        <div class="send-off-lamp cs-end-lamp" aria-hidden="true">
-          <img src="images/spin/spin-01.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-          <div class="send-off-glow cs-end-glow"></div>
+        <!-- the story ends with him switched on, turned the other way from the cover -->
+        <div class="cs-lamp cs-lamp-still cs-end-lamp" style="--g: 0.72" aria-hidden="true">
+          <span class="cs-lamp-air"></span>
+          <img src="images/spin/spin-18.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
         </div>
         <div class="send-off-copy">
           <h2 class="font-display send-off-title">See it for yourself.</h2>

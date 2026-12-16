@@ -158,7 +158,7 @@
 .cs-card-lime { background: var(--ink); color: var(--cream); }
 .cs-card-num { font-size: 3rem; line-height: 1; letter-spacing: -0.04em; color: var(--olive); }
 .cs-card-lime .cs-card-num { color: var(--lime); }
-.cs-card-title { margin-top: auto; padding-top: 2rem; font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+.cs-card-title { margin-top: auto; padding-top: 1.25rem; font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
 .cs-card p { font-size: 0.9375rem; line-height: 1.6; opacity: 0.85; }
 
 /* before / after */
@@ -236,7 +236,7 @@
 .cs-process { background: var(--ink); color: var(--cream); }
 .cs-process .cs-label { color: var(--lime); }
 .cs-proc {
-  margin-top: 3.5rem;
+  margin-top: 2.5rem;
   display: grid;
   gap: 1.75rem;
   align-items: center;
@@ -265,10 +265,10 @@
 .cs-artefact { display: grid; gap: 0.75rem; }
 .cs-artefact > img { width: 100%; height: auto; border-radius: 16px; }
 .cs-artefact figcaption { font-size: 0.8125rem; color: rgba(243, 240, 231, 0.65); }
-.cs-artefact-tall { justify-self: center; width: min(100%, 22rem); }
+.cs-artefact-tall { justify-self: center; width: min(100%, 15rem); }
 
 .cs-proc-pair {
-  margin-top: 3.5rem;
+  margin-top: 2.5rem;
   display: grid;
   gap: 2rem;
   list-style: none;
@@ -327,7 +327,7 @@
 .cs-bars .is-worse .cs-bar span { background: rgba(243, 240, 231, 0.55); }
 
 /* moments: real captures of the fan site, in a plain browser frame */
-.cs-moment { margin-top: 4rem; display: grid; gap: 1.5rem; align-items: center; }
+.cs-moment { margin-top: 3rem; display: grid; gap: 1.5rem; align-items: center; }
 .cs-moment-num { font-size: 1.25rem; color: var(--olive); }
 .cs-moment-copy { max-width: 28rem; }
 .cs-moment-copy .cs-h3 { margin-top: 0.5rem; }
@@ -341,6 +341,13 @@
 .cs-browser-bar { display: flex; gap: 6px; padding: 10px 14px; background: #e4e0d4; }
 .cs-browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(23, 37, 28, 0.22); }
 .cs-browser img { width: 100%; height: auto; }
+
+/* B to D: one row of three on wide screens, stacked on phones */
+.cs-moment-grid { margin-top: 3.5rem; display: grid; gap: 3rem; }
+.cs-moment-card { display: grid; gap: 0.5rem; align-content: start; }
+.cs-h3-sm { font-size: 1.875rem; }
+.cs-moment-card .cs-browser { margin-top: 0.75rem; }
+.cs-moment-text { margin-top: 0.75rem; max-width: 26rem; font-size: 0.9375rem; line-height: 1.65; color: rgba(23, 37, 28, 0.82); }
 
 /* A: drag the line between the page by day and the page lit */
 .cs-moment-pair { display: grid; gap: 1.5rem; align-items: center; }
@@ -393,7 +400,7 @@
   cursor: ew-resize;
 }
 .cs-reveal:has(.cs-reveal-input:focus-visible) .cs-reveal-knob { outline: 2px solid var(--lime); outline-offset: 3px; }
-.cs-phone { justify-self: center; display: grid; gap: 0.75rem; max-width: 13rem; }
+.cs-phone { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: end; }   /* phones: small, with its caption beside it */
 .cs-phone img {
   width: 100%;
   height: auto;
@@ -405,22 +412,28 @@
 
 /* craft */
 .cs-craft { background: var(--sage); }
-.cs-details { margin-top: 3rem; display: grid; gap: 1rem; list-style: none; }
-.cs-details li { border-radius: 20px; background: var(--cream); padding: 1.5rem; }
+.cs-details { margin-top: 2.5rem; display: grid; column-gap: 2.5rem; list-style: none; }
+/* a compact list, not six cards: these support the story, they don't carry it */
+.cs-details li { border-top: 1px solid rgba(23, 37, 28, 0.22); padding: 1rem 0 1.25rem; }
 .cs-details h3 { font-size: 1.0625rem; font-weight: 700; }
 .cs-details p { margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.6; color: rgba(23, 37, 28, 0.8); }
 
 /* numbers */
-.cs-numbers { background: var(--lime); padding-block: 4rem; }
+.cs-numbers { background: var(--lime); padding-block: 2.5rem; }
 .cs-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; list-style: none; }
 .cs-stats li { display: grid; gap: 0.5rem; border-top: 1px solid rgba(23, 37, 28, 0.3); padding-top: 1rem; }
-.cs-stat { font-size: clamp(3.5rem, 9vw, 6rem); line-height: 0.9; letter-spacing: -0.05em; }
+.cs-stat { font-size: clamp(2.75rem, 6vw, 4.5rem); line-height: 0.9; letter-spacing: -0.05em; }
 .cs-stat-label { font-size: 0.9375rem; font-weight: 600; }
 
 /* end */
-.cs-end { padding-top: 2rem; }
+.cs-end { padding-top: 2rem; padding-bottom: 2.5rem; }
 .cs-end-card { margin-top: 0; }
-.cs-end-glow { opacity: 0.6; }
+.cs-end-lamp { justify-self: center; width: min(100%, 13rem); }
+.cs-lamp-still { cursor: inherit; }
+.cs-lamp-still:active { transform: none; }
+
+/* pacing: the comparison, process and moments get the room; the supporting sections are tighter */
+.cs-brief, .cs-principles, .cs-craft, .cs-reflect { padding-block: 3.5rem; }
 .cs-end-link { margin-top: 1.5rem; }
 
 /* ---------- ≥640px ---------- */
@@ -429,6 +442,7 @@
   .cs-cover-card { border-radius: 28px; padding: 3rem; }
   .cs-meta { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .cs-section { padding: 7rem 2rem; }
+  .cs-brief, .cs-principles, .cs-craft, .cs-reflect { padding-block: 5rem; }
   .cs-details { grid-template-columns: repeat(2, 1fr); }
   .cs-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -446,25 +460,28 @@
   .cs-split { grid-template-columns: 1fr 1fr; gap: 4rem; }
   .cs-split-end { align-items: end; }
   .cs-cards { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-  .cs-card { min-height: 20rem; border-radius: 30px; padding: 2rem; }
+  .cs-card { min-height: 15rem; border-radius: 30px; padding: 2rem; }
   .cs-compare-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
   .cs-listing, .cs-live { border-radius: 30px; }
-  .cs-proc { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; margin-top: 4.5rem; padding-top: 3.5rem; }
+  .cs-proc { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; margin-top: 3rem; padding-top: 3rem; }
   .cs-proc-flip .cs-artefact { order: -1; }
   .cs-proc-flip { grid-template-columns: 1.2fr 0.8fr; }
-  .cs-proc-pair { grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 4.5rem; padding-top: 3.5rem; }
+  .cs-proc-pair { grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; padding-top: 3rem; }
   .cs-plan, .cs-chart { padding: 2rem; }
   /* copy first in the source, so on phones each capture sits under its own heading;
      side by side, the capture leads and the rows alternate */
-  .cs-moment { grid-template-columns: 0.75fr 1.25fr; gap: 4rem; margin-top: 6rem; }
-  .cs-moment-flip { grid-template-columns: 1.25fr 0.75fr; }
-  .cs-moment-flip .cs-browser { order: -1; }
+  .cs-moment { grid-template-columns: 0.75fr 1.25fr; gap: 4rem; margin-top: 4.5rem; }
+  .cs-moment-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 5rem; }
+  /* the cards share their rows, so a two-line title doesn't push one screenshot below the others */
+  .cs-moment-card { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0.5rem; }
+  .cs-h3-sm { font-size: 2rem; }
   .cs-moment-wide { grid-template-columns: 1fr; gap: 2.5rem; margin-top: 4rem; }
   .cs-moment-wide .cs-moment-copy { max-width: 38rem; }
   .cs-moment-pair { grid-template-columns: 1fr 14rem; gap: 2.5rem; }
-  .cs-phone { max-width: none; }
+  .cs-phone { grid-template-columns: 1fr; gap: 0.75rem; align-items: start; }
+  .cs-artefact-tall { width: min(100%, 22rem); }
   .cs-h3 { font-size: 3rem; }
-  .cs-details { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .cs-details { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
