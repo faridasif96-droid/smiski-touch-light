@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=12" />
-  <link rel="stylesheet" href="case-study.css?v=16" />
+  <link rel="stylesheet" href="case-study.css?v=19" />
 </head>
 <body class="cs">
 <a class="skip-link" href="#content">Skip to content</a>
@@ -34,7 +34,7 @@
         <span class="brand-name font-display">SMISKI</span>
         <span class="brand-sub">Touch light</span>
       </a>
-      <a href="index.html" class="cs-nav-link">Switch on the lamp <span aria-hidden="true">→</span></a>
+      <a href="index.html" class="cs-nav-link">Switch on<span class="cs-nav-extra"> the lamp</span> <span aria-hidden="true">→</span></a>
     </nav>
 
     <div class="cs-cover-card" id="content" tabindex="-1">
@@ -83,6 +83,33 @@
         </p>
       </div>
     </div>
+    <div class="container">
+      <!-- the finished page, shown straight after the brief: the headline moment, as a before/after you can drag -->
+      <div class="cs-moment cs-moment-wide">
+        <div class="cs-moment-copy">
+          <p class="cs-label">The finished page</p>
+          <h3 class="font-display cs-h3">Lights out.</h3>
+          <p>One tap on the lamp does more than light him. Night spreads across the page in a circle from him, so the room around the product changes, not just the product. Drag the line to switch it.</p>
+        </div>
+        <div class="cs-moment-pair">
+          <figure class="cs-browser">
+            <div class="cs-browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="cs-reveal" data-reveal style="--pos: 50%">
+              <img src="images/case-study/hero-day.webp" alt="The fan site's opening screen by day: a lime page, the lamp switched off" width="1600" height="1000" loading="lazy" decoding="async" />
+              <img class="cs-reveal-top" src="images/case-study/hero-night.webp" alt="The same screen after one tap: the lamp glows and the page has gone dark around him" width="1600" height="1000" loading="lazy" decoding="async" />
+              <span class="cs-reveal-line" aria-hidden="true"><span class="cs-reveal-knob"></span></span>
+              <span class="cs-reveal-tag cs-reveal-tag-on" aria-hidden="true">On</span>
+              <span class="cs-reveal-tag cs-reveal-tag-off" aria-hidden="true">Off</span>
+              <input class="cs-reveal-input" type="range" min="0" max="100" value="50" aria-label="Compare the page with the lamp on and off" data-reveal-input />
+            </div>
+          </figure>
+          <figure class="cs-phone">
+            <img src="images/case-study/phone-night.webp" alt="The lit opening screen on a phone, with the glow and Off buttons under the lamp" width="640" height="1385" loading="lazy" decoding="async" />
+            <figcaption>On a phone, the lamp takes the top half and the controls sit under your thumb.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ============ PRINCIPLES ============ -->
@@ -92,17 +119,14 @@
       <h2 class="font-display cs-h2" id="principles-title">Three rules for the page.</h2>
       <ol class="cs-cards">
         <li class="cs-card cs-card-lead">
-          <span class="cs-card-num font-display">01</span>
           <h3 class="cs-card-title">The glow is the interface.</h3>
           <p>Tapping the lamp is the main control, not a demo tucked under a button. Switching him on turns the whole page to night.</p>
         </li>
         <li class="cs-card">
-          <span class="cs-card-num font-display">02</span>
           <h3 class="cs-card-title">An object, not a JPEG.</h3>
           <p>You can turn him around, flick him and watch him coast. He squashes a little under your finger, then the light blooms from where you touched.</p>
         </li>
         <li class="cs-card">
-          <span class="cs-card-num font-display">03</span>
           <h3 class="cs-card-title">Honest and for everyone.</h3>
           <p>“Fan page · No longer sold” sits above the headline. Every control works from a keyboard, and every motion has a calmer version.</p>
         </li>
@@ -260,38 +284,11 @@
   <section class="cs-section cs-moments" aria-labelledby="moments-title">
     <div class="container">
       <p class="cs-label">05 · Key moments</p>
-      <h2 class="font-display cs-h2" id="moments-title">Four places the page comes alive.</h2>
+      <h2 class="font-display cs-h2" id="moments-title">Three more places the page comes alive.</h2>
 
-      <!-- A: the headline moment gets the room, as a before/after you can drag -->
-      <div class="cs-moment cs-moment-wide">
-        <div class="cs-moment-copy">
-          <p class="cs-moment-num font-display">A</p>
-          <h3 class="font-display cs-h3">Lights out.</h3>
-          <p>The first tap does more than light the lamp. Night spreads across the page in a circle from him, so the room around the product changes, not just the product. Drag the line to switch it.</p>
-        </div>
-        <div class="cs-moment-pair">
-          <figure class="cs-browser">
-            <div class="cs-browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="cs-reveal" data-reveal style="--pos: 50%">
-              <img src="images/case-study/hero-day.webp" alt="The fan site's opening screen by day: a lime page, the lamp switched off" width="1600" height="1000" loading="lazy" decoding="async" />
-              <img class="cs-reveal-top" src="images/case-study/hero-night.webp" alt="The same screen after one tap: the lamp glows and the page has gone dark around him" width="1600" height="1000" loading="lazy" decoding="async" />
-              <span class="cs-reveal-line" aria-hidden="true"><span class="cs-reveal-knob"></span></span>
-              <span class="cs-reveal-tag cs-reveal-tag-on" aria-hidden="true">On</span>
-              <span class="cs-reveal-tag cs-reveal-tag-off" aria-hidden="true">Off</span>
-              <input class="cs-reveal-input" type="range" min="0" max="100" value="50" aria-label="Compare the page with the lamp on and off" data-reveal-input />
-            </div>
-          </figure>
-          <figure class="cs-phone">
-            <img src="images/case-study/phone-night.webp" alt="The lit opening screen on a phone, with the glow and Off buttons under the lamp" width="640" height="1385" loading="lazy" decoding="async" />
-            <figcaption>On a phone, the lamp takes the top half and the controls sit under your thumb.</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <!-- B to D: the supporting moments, side by side as one group (heading, capture, words, in that order everywhere) -->
+      <!-- the supporting moments, side by side as one group (heading, capture, words, in that order everywhere) -->
       <div class="cs-moment-grid">
         <article class="cs-moment-card">
-          <p class="cs-moment-num font-display">B</p>
           <h3 class="font-display cs-h3 cs-h3-sm">Pick your glow.</h3>
           <figure class="cs-browser">
             <div class="cs-browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -300,7 +297,6 @@
           <p class="cs-moment-text">A real photo for each level crossfades as you choose, with a line about the mood it suits. Picking here lights the lamp at the top too, because every control drives the same lamp.</p>
         </article>
         <article class="cs-moment-card">
-          <p class="cs-moment-num font-display">C</p>
           <h3 class="font-display cs-h3 cs-h3-sm">The boring bits, made kind.</h3>
           <figure class="cs-browser">
             <div class="cs-browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -309,7 +305,6 @@
           <p class="cs-moment-text">Charging is three short steps and two numbers that count up once they are fully on screen, so a half-finished scroll never leaves a half-counted total showing.</p>
         </article>
         <article class="cs-moment-card">
-          <p class="cs-moment-num font-display">D</p>
           <h3 class="font-display cs-h3 cs-h3-sm">One last tap.</h3>
           <figure class="cs-browser">
             <div class="cs-browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -422,7 +417,6 @@
             <button type="button" class="cs-live-switch cs-shelf-switch" data-shelf-switch>Turn the room light off</button>
           </div>
           <div class="cs-idea-copy">
-            <p class="cs-idea-num font-display">01</p>
             <h3 class="cs-idea-title">Lights out, for the whole shelf</h3>
             <p>A series page with a room light. Switch it off and the page goes dark, and every figure glows the way it does on a real shelf at night. Try it here, sketched with the Touch Light's own photos.</p>
           </div>
@@ -435,7 +429,6 @@
             <li><div class="cs-board-frame"><img src="images/spin/spin-05.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /><img class="cs-board-cursor" src="images/cursor/cursor@2x.png" alt="" width="60" height="128" style="--x: 70%; --y: 32%" /></div><span>Closer</span></li>
             <li><div class="cs-board-frame"><img src="images/spin/spin-01.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /><img class="cs-board-cursor" src="images/cursor/cursor-lit@2x.png" alt="" width="65" height="128" style="--x: 60%; --y: 48%" /></div><span>Face to face</span></li>
           </ol>
-          <p class="cs-idea-num font-display">02</p>
           <h3 class="cs-idea-title">Every pose is a gesture</h3>
           <p>Each figure is posed mid-moment: hiding, stretching, carrying something. On its page, that moment is the control. Sketched here with the lamp: he faces away, then turns to look at you as the pointer comes close.</p>
         </article>
@@ -445,7 +438,6 @@
             <li><div class="cs-board-frame cs-board-photo"><img src="images/charge-port.webp" alt="" width="1500" height="2000" loading="lazy" decoding="async" /></div><span>He turns over</span></li>
             <li><div class="cs-board-frame"><div class="cs-lamp cs-lamp-still" style="--g: 0.72"><span class="cs-lamp-air"></span><img src="images/spin/spin-01.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></div><span class="cs-board-battery"><span></span></span></div><span>Hold to charge</span></li>
           </ol>
-          <p class="cs-idea-num font-display">03</p>
           <h3 class="cs-idea-title">A manual you can touch</h3>
           <p>Setup and care told on the object itself. Tap the base and he turns over to show the port; hold him and the battery fills. The charging section on the site is the first step of that.</p>
         </article>
