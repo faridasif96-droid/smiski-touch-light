@@ -232,16 +232,18 @@
 .cs-live-switch:active, .cs-end-link:active { transform: scale(0.97); }
 .cs-live-switch:focus-visible, .cs-end-link:focus-visible { outline-color: var(--lime); }
 
-/* process */
+/* process: each step beside the working file behind it */
 .cs-process { background: var(--ink); color: var(--cream); }
 .cs-process .cs-label { color: var(--lime); }
-.cs-steps { margin-top: 3rem; display: grid; }
-.cs-step {
+.cs-proc {
+  margin-top: 3.5rem;
   display: grid;
-  gap: 0.6rem;
+  gap: 1.75rem;
+  align-items: center;
   border-top: 1px solid rgba(243, 240, 231, 0.18);
-  padding: 1.75rem 0;
+  padding-top: 2.5rem;
 }
+.cs-proc-copy { display: grid; gap: 0.6rem; max-width: 30rem; }
 .cs-step-tag {
   justify-self: start;
   border: 1px solid rgba(216, 255, 104, 0.5);
@@ -253,8 +255,76 @@
   text-transform: uppercase;
   color: var(--lime);
 }
+.cs-step-tag-alt { border-color: rgba(243, 240, 231, 0.5); color: var(--cream); }
 .cs-step-title { margin-top: 0.5rem; font-size: 1.375rem; font-weight: 700; }
-.cs-step p { max-width: 34rem; font-size: 0.9375rem; line-height: 1.65; color: rgba(243, 240, 231, 0.78); }
+.cs-proc-copy p,
+.cs-proc-pair p { font-size: 0.9375rem; line-height: 1.65; color: rgba(243, 240, 231, 0.78); }
+.cs-proc code,
+.cs-artefact code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.9em; }
+
+.cs-artefact { display: grid; gap: 0.75rem; }
+.cs-artefact > img { width: 100%; height: auto; border-radius: 16px; }
+.cs-artefact figcaption { font-size: 0.8125rem; color: rgba(243, 240, 231, 0.65); }
+.cs-artefact-tall { justify-self: center; width: min(100%, 22rem); }
+
+.cs-proc-pair {
+  margin-top: 3.5rem;
+  display: grid;
+  gap: 2rem;
+  list-style: none;
+  border-top: 1px solid rgba(243, 240, 231, 0.18);
+  padding-top: 2.5rem;
+}
+.cs-proc-pair li { display: grid; gap: 0.6rem; align-content: start; max-width: 30rem; }
+
+/* the plans, as a strip of 18: 012 is the one shown, 015 the one reverted */
+.cs-plan-strip { margin-top: 1rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem; list-style: none; }
+.cs-plan-strip li {
+  padding: 0.35rem 0;
+  border-radius: 8px;
+  background: rgba(216, 255, 104, 0.12);
+  color: var(--lime);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.cs-plan-strip .is-current { background: var(--lime); color: var(--ink); }
+.cs-plan-strip .is-reverted { background: none; box-shadow: inset 0 0 0 1px rgba(243, 240, 231, 0.45); color: var(--cream); text-decoration: line-through; }
+
+.cs-plan { border-radius: 20px; background: var(--ink-deep); padding: 1.5rem; border: 1px solid rgba(243, 240, 231, 0.12); }
+.cs-plan-head { display: flex; justify-content: space-between; align-items: center; }
+.cs-plan-id { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 240, 231, 0.65); }
+.cs-plan-status { border-radius: 999px; padding: 0.15rem 0.6rem; background: var(--lime); color: var(--ink); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.cs-plan-title { margin-top: 0.75rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
+.cs-diff { margin-top: 1.25rem; display: grid; gap: 0.5rem; }
+.cs-diff-label { margin-top: 0.5rem; font-size: 0.8125rem; color: rgba(243, 240, 231, 0.7); }
+.cs-diff pre {
+  overflow-x: auto;
+  border-radius: 10px;
+  background: rgba(243, 240, 231, 0.05);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.cs-diff del,
+.cs-diff ins { text-decoration: none; }   /* inline: the newline in the <pre> already breaks the line */
+.cs-diff del { color: #f2b8a6; }
+.cs-diff del::before { content: "− "; }
+.cs-diff ins { color: var(--lime); }
+.cs-diff ins::before { content: "+ "; }
+
+/* the rollback, with its numbers */
+.cs-undo-note { padding-left: 0.9rem; border-left: 2px solid rgba(216, 255, 104, 0.5); }
+.cs-chart { border-radius: 20px; background: var(--ink-deep); padding: 1.5rem; border: 1px solid rgba(243, 240, 231, 0.12); }
+.cs-chart-title { font-size: 1.0625rem; font-weight: 700; }
+.cs-bars { margin: 0.5rem 0 0.25rem; display: grid; gap: 1rem; list-style: none; }
+.cs-bars li { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 1rem; align-items: center; }
+.cs-bar-label { font-size: 0.875rem; color: rgba(243, 240, 231, 0.8); }
+.cs-bar-value { font-size: 0.875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cs-bar { grid-column: 1 / -1; grid-row: 2; height: 0.75rem; border-radius: 999px; background: rgba(243, 240, 231, 0.07); overflow: hidden; }
+.cs-bar span { display: block; height: 100%; width: calc(var(--v) / 140 * 100%); border-radius: inherit; background: var(--lime); }
+.cs-bars .is-worse .cs-bar span { background: rgba(243, 240, 231, 0.55); }
 
 /* moments: real captures of the fan site, in a plain browser frame */
 .cs-moment { margin-top: 4rem; display: grid; gap: 1.5rem; align-items: center; }
@@ -379,7 +449,11 @@
   .cs-card { min-height: 20rem; border-radius: 30px; padding: 2rem; }
   .cs-compare-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
   .cs-listing, .cs-live { border-radius: 30px; }
-  .cs-steps { grid-template-columns: repeat(2, 1fr); column-gap: 4rem; }
+  .cs-proc { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; margin-top: 4.5rem; padding-top: 3.5rem; }
+  .cs-proc-flip .cs-artefact { order: -1; }
+  .cs-proc-flip { grid-template-columns: 1.2fr 0.8fr; }
+  .cs-proc-pair { grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 4.5rem; padding-top: 3.5rem; }
+  .cs-plan, .cs-chart { padding: 2rem; }
   /* copy first in the source, so on phones each capture sits under its own heading;
      side by side, the capture leads and the rows alternate */
   .cs-moment { grid-template-columns: 0.75fr 1.25fr; gap: 4rem; margin-top: 6rem; }

@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=12" />
-  <link rel="stylesheet" href="case-study.css?v=3" />
+  <link rel="stylesheet" href="case-study.css?v=5" />
 </head>
 <body class="cs">
 <a class="skip-link" href="#content">Skip to content</a>
@@ -161,28 +161,91 @@
       <p class="cs-label">04 · How it came together</p>
       <h2 class="font-display cs-h2" id="process-title">Photographed, cut out, then switched on.</h2>
 
-      <ol class="cs-steps">
-        <li class="cs-step">
+      <!-- each step shows the working file behind it, not a description of it -->
+      <div class="cs-proc">
+        <div class="cs-proc-copy">
           <span class="cs-step-tag">Capture</span>
           <h3 class="cs-step-title">A turntable in 18 frames</h3>
-          <p>Hand-held photos of the lamp all the way around, cut out and run through a small Blender script that scales each shot to the same height and stands it on the same baseline, so the spin never jumps.</p>
-        </li>
-        <li class="cs-step">
+          <p>Hand-held photos of the lamp all the way around, cut out from their backgrounds. These 18 frames are the whole spin: drag the lamp on the site and it steps through them.</p>
+        </div>
+        <figure class="cs-artefact">
+          <img src="images/case-study/spin-contact-sheet.webp" alt="Contact sheet of the 18 spin frames: the lamp seen from the front, side, back and round to the front again" width="1496" height="992" loading="lazy" decoding="async" />
+          <figcaption>The contact sheet, frames 1 to 18</figcaption>
+        </figure>
+      </div>
+
+      <div class="cs-proc cs-proc-flip">
+        <div class="cs-proc-copy">
+          <span class="cs-step-tag">Line-up</span>
+          <h3 class="cs-step-title">Same height, same floor</h3>
+          <p>Hand-held shots drift in size and height from frame to frame, so a spin built from them would jump. A small Blender script scales every cut-out to the same height and stands it on the same baseline. Stacked on top of each other, six frames share one top line and one floor.</p>
+        </div>
+        <figure class="cs-artefact cs-artefact-tall">
+          <img src="images/case-study/spin-lineup.webp" alt="Six spin frames overlaid at low opacity, all touching the same dashed top line and the same dashed baseline" width="600" height="800" loading="lazy" decoding="async" />
+          <figcaption>Six frames overlaid, with the script's top line and baseline</figcaption>
+        </figure>
+      </div>
+
+      <ul class="cs-proc-pair">
+        <li>
           <span class="cs-step-tag">Interaction</span>
           <h3 class="cs-step-title">Drag, flick, tap</h3>
-          <p>Drag turns him, a flick lets him coast to a stop, and a tap steps through Low, Mid and High. The brightness picker further down and the switch at the end all control the same lamp, so they always agree.</p>
+          <p>Drag turns him, a flick lets him coast to a stop, and a tap steps through Low, Mid and High. The picker and the closing switch drive the same lamp, so they always agree.</p>
         </li>
-        <li class="cs-step">
+        <li>
           <span class="cs-step-tag">Light</span>
           <h3 class="cs-step-title">Glow you can feel</h3>
-          <p>A WebGL2 layer blurs the current frame's outline into a camera-style bloom. Night spreads across the page from the lamp, and a soft pool of lamplight follows your pointer in the dark.</p>
+          <p>A WebGL2 layer blurs the current frame's outline into a camera-style bloom. Night spreads across the page from the lamp, and a pool of lamplight follows your pointer in the dark.</p>
         </li>
-        <li class="cs-step">
+      </ul>
+
+      <div class="cs-proc">
+        <div class="cs-proc-copy">
           <span class="cs-step-tag">Polish</span>
           <h3 class="cs-step-title">18 written motion plans</h3>
-          <p>Every animation was audited and fixed through a written plan: shared easing curves, presses that give, hover only where there is a mouse, and one change rolled back because measuring showed no gain.</p>
-        </li>
-      </ol>
+          <p>Every animation was audited, and each fix was written up as a plan before it was made: the problem, the code as it stood, the target, and how to check it. Plan 012 is typical. The brightness picker repainted a 110px blurred shadow on every frame of every change; now the glow is drawn once and only fades.</p>
+          <ol class="cs-plan-strip" aria-label="The 18 motion plans: 17 done, 1 reverted">
+            <li>001</li><li>002</li><li>003</li><li>004</li><li>005</li><li>006</li>
+            <li>007</li><li>008</li><li>009</li><li>010</li><li>011</li><li class="is-current">012</li>
+            <li>013</li><li>014</li><li class="is-reverted">015</li><li>016</li><li>017</li><li>018</li>
+          </ol>
+        </div>
+        <figure class="cs-artefact cs-plan">
+          <div class="cs-plan-head">
+            <p class="cs-plan-id">Plan 012</p>
+            <p class="cs-plan-status">Done</p>
+          </div>
+          <p class="cs-plan-title">Fade the picker's glow instead of animating box-shadow</p>
+          <div class="cs-diff">
+            <p class="cs-diff-label">Before: a new shadow per level, repainted every frame</p>
+<pre><code><del>el.style.boxShadow = mode.glow;</del>
+<del>transition: box-shadow 700ms var(--ease-out);</del></code></pre>
+            <p class="cs-diff-label">After: drawn once, each level only fades it</p>
+<pre><code><ins>.glow-halo::after { box-shadow: 0 0 110px 45px …; }</ins>
+<ins>.glow-halo[data-halo="2"]::after { opacity: 0.62; }</ins></code></pre>
+          </div>
+          <figcaption>From <code>plans/012-glow-picker-opacity-halo.md</code></figcaption>
+        </figure>
+      </div>
+
+      <!-- the most senior thing in the project: a change that was measured, lost, and undone -->
+      <div class="cs-proc cs-proc-flip cs-undo">
+        <div class="cs-proc-copy">
+          <span class="cs-step-tag cs-step-tag-alt">Rolled back</span>
+          <h3 class="cs-step-title">The plan I undid</h3>
+          <p>Plan 015 swapped a repainted gradient for a cheaper-looking <code>scale</code>. It came with its own rule: keep it only if paint time drops. It was built, measured during two brightness steps, and came out slower than the original, so it was reverted.</p>
+          <p class="cs-undo-note">The plan says to measure again on a real phone before trying it a second time.</p>
+        </div>
+        <figure class="cs-artefact cs-chart">
+          <p class="cs-chart-title">Paint time during a brightness step</p>
+          <ul class="cs-bars">
+            <li style="--v: 108"><span class="cs-bar-label">Before (baseline)</span><span class="cs-bar"><span></span></span><span class="cs-bar-value">108 ms</span></li>
+            <li class="is-worse" style="--v: 111"><span class="cs-bar-label">With plan 015, step 1</span><span class="cs-bar"><span></span></span><span class="cs-bar-value">111 ms</span></li>
+            <li class="is-worse" style="--v: 135"><span class="cs-bar-label">With plan 015, step 2</span><span class="cs-bar"><span></span></span><span class="cs-bar-value">135 ms</span></li>
+          </ul>
+          <figcaption>Measured in headless Chrome with software rendering. Lower is better.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
