@@ -1471,3 +1471,8 @@ html.is-night:has([data-photo-spin].is-glowing) .lamplight {   /* the pool is th
   .hero-headline h1,
   .hero-foot { animation-name: hero-fade; }
 }
+
+/* the footer's quiet link to the case study */
+.footer-link { text-decoration: underline; text-underline-offset: 0.2em; white-space: nowrap; }
+.footer-link:hover { color: var(--ink); }
+html.is-night .footer-link:hover { color: var(--lime); }
